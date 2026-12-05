@@ -8,10 +8,10 @@ Run by update-site.sh every 5 minutes.
 """
 import json, os, re, shutil, subprocess, sys, time
 
-REPO_DIR = os.environ.get("REPO_DIR", "/opt/vickdator-site")
+REPO_DIR = os.environ.get("REPO_DIR", "/opt/vickypulsican-site")
 WEB_DIR = os.environ.get("WEB_DIR", "/var/www/gl1infra")
-CACHE = os.environ.get("GUIDE_CACHE", "/opt/vickdator-guides")
-LOG = os.environ.get("LOG", "/var/log/vickdator-site.log")
+CACHE = os.environ.get("GUIDE_CACHE", "/opt/vickypulsican-guides")
+LOG = os.environ.get("LOG", "/var/log/vickypulsican-site.log")
 FORCE = "--force" in sys.argv
 SAFE_ID = re.compile(r"^[a-z0-9-]{1,40}$")
 SAFE_REPO = re.compile(r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$")

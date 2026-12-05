@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guides | Vickdator</title>
+<title>Guides | Vicky_Pulsican</title>
 <meta name="description" content="Step-by-step node and validator guides by Vicky_Pulsican.">
 <link rel="icon" type="image/png" href="avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +42,7 @@
 <body>
 <nav>
   <div class="wrap">
-    <a href="./" class="logo" style="display:flex;align-items:center;gap:10px"><img class="pfp" src="avatar.png" alt="" width="34" height="34" onerror="this.style.display='none'"><b style="font-weight:inherit"><i class="v" style="font-style:normal">Vick</i><span>dator</span></b></a>
+    <a href="./" class="logo" style="display:flex;align-items:center;gap:10px"><img class="pfp" src="avatar.png" alt="" width="34" height="34" onerror="this.style.display='none'"><b style="font-weight:inherit"><i class="v" style="font-style:normal">Vicky</i><span>_Pulsican</span></b></a>
     <div class="menu">
       <a href="./#networks">Networks</a>
       <a href="./#services">Services</a>
@@ -69,7 +69,7 @@ async function getJSON(u){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)thr
 async function showList(){
   let list=[];
   try{list=await getJSON("guides/list.json");}catch(e){}
-  document.title="Guides | Vickdator";
+  document.title="Guides | Vicky_Pulsican";
   app.innerHTML=`<div class="sec-head" style="margin-top:40px"><div><h2>Guides</h2><p>Tested step-by-step guides for running nodes and validators.</p></div></div>
     <div class="list">${list.map(g=>`<a class="svc" href="guide.html?g=${esc(g.id)}"><h3>${esc(g.title)}</h3><ul><li>${esc(g.network||"")}</li></ul></a>`).join("")||'<p class="note">No guides yet.</p>'}</div>`;
 }

@@ -4,9 +4,9 @@
 # Safe: if data.json is broken, nothing is published.
 set -euo pipefail
 
-REPO_DIR="${REPO_DIR:-/opt/vickdator-site}"
+REPO_DIR="${REPO_DIR:-/opt/vickypulsican-site}"
 WEB_DIR="${WEB_DIR:-/var/www/gl1infra}"
-LOG="${LOG:-/var/log/vickdator-site.log}"
+LOG="${LOG:-/var/log/vickypulsican-site.log}"
 
 cd "$REPO_DIR"
 old=$(git rev-parse HEAD)

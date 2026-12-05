@@ -1,4 +1,4 @@
-# Vickdator website
+# Vicky_Pulsican website
 
 Website of **Vicky_Pulsican** — independent validator and public infrastructure.
 Live: https://gl1infra.online
@@ -25,13 +25,13 @@ If `data.json` is broken (invalid JSON), the server refuses to publish it and ke
 
 ## Server setup (new or moved server)
 ```bash
-git clone https://github.com/VickyPulsican/vickdator-site.git /opt/vickdator-site
-sudo bash /opt/vickdator-site/scripts/setup.sh
+git clone https://github.com/VickyPulsican/vickypulsican-site.git /opt/vickypulsican-site
+sudo bash /opt/vickypulsican-site/scripts/setup.sh
 ```
 Options: `DOMAIN=`, `WEB_DIR=`, `REPO_DIR=` (see the top of `scripts/setup.sh`).
 Moving to another server = run the two lines above there, then point the domain's DNS to the new IP.
 
-Log: `/var/log/vickdator-site.log` · Force an update now: `sudo update-site.sh --force`
+Log: `/var/log/vickypulsican-site.log` · Force an update now: `sudo update-site.sh --force`
 
 ## Rules
 - Never commit keys, mnemonics, `priv_validator_key.json`, bot tokens or `.env` files.
