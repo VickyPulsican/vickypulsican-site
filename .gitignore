@@ -1,0 +1,8 @@
+*.env
+.env*
+*.key
+*keystore*
+priv_validator_key.json
+node_key.json
+*.bak
+index-old.html

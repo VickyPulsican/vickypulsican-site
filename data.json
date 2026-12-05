@@ -1,0 +1,191 @@
+{
+  "_readme": "Edit this file to change the website. networks = cards/table/banner; chains = Chain services section. links: web, x, telegram. stake: URL, \"\" (no link yet) or \"none\" (no delegation).",
+  "networks": [
+    {
+      "name": "GenesisL1",
+      "links": {
+        "web": "https://genesisl1.com",
+        "x": "https://x.com/genesis_L1",
+        "telegram": "https://t.me/Genesis_L1"
+      },
+      "logo": "logos/genesisl1.png",
+      "short": "L1",
+      "type": "mainnet",
+      "status": "active",
+      "commission": "5%",
+      "role": "Validator + 2 public RPC",
+      "stake": "https://ping.pub/genesisL1/staking/genesisvaloper1hvan9p4ghg6xz26ksgw9vkhghkvxfq0shh60n2"
+    },
+    {
+      "name": "LUXA Network",
+      "links": {
+        "web": "https://luxaecosystem.xyz",
+        "x": "https://x.com/luxaecosystem",
+        "telegram": "https://t.me/LuxaCommunity"
+      },
+      "logo": "logos/luxa.png",
+      "short": "LX",
+      "type": "mainnet",
+      "status": "active",
+      "commission": "10%",
+      "role": "Validator + public RPC",
+      "stake": "https://explorer.luxaecosystem.xyz/luxa/staking/luxavaloper1y7jqye7t7v5s6aa2960s4xq4lqsy6glaseky77"
+    },
+    {
+      "name": "NexaRail",
+      "links": {},
+      "logo": "logos/nexarail.png",
+      "short": "NX",
+      "type": "mainnet",
+      "status": "active",
+      "commission": "10%",
+      "role": "Validator",
+      "stake": ""
+    },
+    {
+      "name": "Redbelly",
+      "links": {},
+      "logo": "logos/redbelly.png",
+      "short": "RB",
+      "type": "mainnet",
+      "status": "active",
+      "commission": "—",
+      "role": "Node operator",
+      "stake": "none"
+    },
+    {
+      "name": "MuCoin",
+      "links": {},
+      "logo": "logos/mucoin.png",
+      "short": "MU",
+      "type": "mainnet",
+      "status": "active",
+      "commission": "5%",
+      "role": "Validator",
+      "stake": "https://mucoin.org/staking?validator=mucvaloper1gjyc6xz6n5z26zdw0l60ynlt57uek7ak3d5pfm"
+    },
+    {
+      "name": "Worrell",
+      "links": {},
+      "logo": "logos/worrell.png",
+      "short": "WR",
+      "type": "testnet",
+      "status": "active",
+      "commission": "10%",
+      "role": "Genesis validator",
+      "stake": ""
+    },
+    {
+      "name": "Atlas DePIN",
+      "links": {},
+      "logo": "logos/atlas.png",
+      "short": "AT",
+      "type": "testnet",
+      "status": "active",
+      "commission": "5%",
+      "role": "Validator",
+      "stake": ""
+    },
+    {
+      "name": "Gno.land",
+      "links": {},
+      "logo": "logos/gnoland.png",
+      "short": "GN",
+      "type": "testnet",
+      "status": "active",
+      "commission": "—",
+      "role": "Validator",
+      "stake": ""
+    }
+  ],
+  "chains": {
+    "genesisl1": {
+      "name": "GenesisL1",
+      "logo": "logos/genesisl1.png",
+      "short": "L1",
+      "type": "MAINNET",
+      "stake": "https://ping.pub/genesisL1/staking/genesisvaloper1hvan9p4ghg6xz26ksgw9vkhghkvxfq0shh60n2",
+      "id": "genesis_29-2 · EVM chain ID 29",
+      "endpoints": [
+        [
+          "RPC",
+          "https://rpc.gl1infra.online"
+        ],
+        [
+          "REST API",
+          "https://api.gl1infra.online"
+        ],
+        [
+          "gRPC",
+          "grpc.gl1infra.online:443"
+        ],
+        [
+          "EVM JSON-RPC",
+          "https://evm.gl1infra.online"
+        ],
+        [
+          "WebSocket",
+          "wss://wss.gl1infra.online"
+        ]
+      ],
+      "backup": [
+        [
+          "RPC (backup)",
+          "https://rpc.vicky.gl1infra.online"
+        ],
+        [
+          "REST API (backup)",
+          "https://api.vicky.gl1infra.online"
+        ],
+        [
+          "gRPC (backup)",
+          "grpc.vicky.gl1infra.online:443"
+        ],
+        [
+          "EVM JSON-RPC (backup)",
+          "https://evm.vicky.gl1infra.online"
+        ],
+        [
+          "WebSocket (backup)",
+          "wss://wss.vicky.gl1infra.online"
+        ]
+      ],
+      "peers": [
+        "814ad290aae4f10b4764b5d52f1e92d17de4e099@162.250.190.64:36656",
+        "f61bd5785f60eee7b5fe165330352789165dd632@162.250.191.184:36656"
+      ],
+      "note": "Listed in the Cosmos chain-registry and on Chainlist.",
+      "validator": {
+        "addr": "genesisvaloper1hvan9p4ghg6xz26ksgw9vkhghkvxfq0shh60n2",
+        "commission": "5%"
+      }
+    },
+    "luxa": {
+      "name": "LUXA Network",
+      "logo": "logos/luxa.png",
+      "short": "LX",
+      "type": "MAINNET",
+      "stake": "https://explorer.luxaecosystem.xyz/luxa/staking/luxavaloper1y7jqye7t7v5s6aa2960s4xq4lqsy6glaseky77",
+      "id": "luxa-1",
+      "endpoints": [
+        [
+          "RPC",
+          "https://luxa-rpc.gl1infra.online"
+        ],
+        [
+          "REST API",
+          "https://luxa-api.gl1infra.online"
+        ]
+      ],
+      "backup": [],
+      "peers": [
+        "1abc4c4a1e5156173880655a1b8cdca1227721d4@162.250.190.214:29656"
+      ],
+      "install": "git clone https://github.com/luxaecosystem/luxa-chain.git\ncd luxa-chain && git checkout v1.0.0\nmake install\nluxad init YOUR_MONIKER --chain-id luxa-1\ncurl -s https://luxaecosystem.xyz/genesis.json > ~/.luxa/config/genesis.json",
+      "validator": {
+        "addr": "luxavaloper1y7jqye7t7v5s6aa2960s4xq4lqsy6glaseky77",
+        "commission": "10%"
+      }
+    }
+  }
+}
