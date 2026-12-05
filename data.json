@@ -1,5 +1,5 @@
 {
-  "_readme": "Edit this file to change the website. networks = cards/table/banner; chains = Chain services section. links: web, x, telegram. stake: URL, \"\" (no link yet) or \"none\" (no delegation).",
+  "_readme": "Edit this file to change the website. networks = cards/table/banner; chains = Chain services section. links: web, x, telegram. stake: URL, \"\" (no link yet) or \"none\" (no delegation). guides: id -> GitHub repo whose .md files are shown on guide.html?g=id (synced by the server).",
   "networks": [
     {
       "name": "GenesisL1",
@@ -106,7 +106,8 @@
       "status": "active",
       "commission": "—",
       "role": "Clarke testnet validator",
-      "stake": ""
+      "stake": "",
+      "guide": "genlayer"
     }
   ],
   "chains": {
@@ -197,6 +198,14 @@
         "addr": "luxavaloper1y7jqye7t7v5s6aa2960s4xq4lqsy6glaseky77",
         "commission": "10%"
       }
+    }
+  },
+  "guides": {
+    "genlayer": {
+      "title": "GenLayer Clarke Validator",
+      "network": "GenLayer",
+      "repo": "https://github.com/VickyPulsican/genlayer-clarke-validator",
+      "branch": "main"
     }
   }
 }

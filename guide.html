@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="crimson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides | Vickdator</title>
+<meta name="description" content="Step-by-step node and validator guides by Vicky_Pulsican.">
+<link rel="icon" type="image/png" href="avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .g-wrap{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:36px 0 60px}
+  .g-side{position:sticky;top:84px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .g-side h3{font-size:15px;margin:4px 6px 10px}
+  .g-side small{display:block;color:var(--muted);font-size:12px;margin:0 6px 12px}
+  .g-side a{display:block;padding:8px 10px;border-radius:8px;color:#cfcfcf;font-size:14px}
+  .g-side a:hover{background:var(--card2)}
+  .g-side a.on{background:var(--accent-dim);color:var(--text);border-left:3px solid var(--accent)}
+  .g-side .src{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .g-side .src a{display:inline;padding:0;color:var(--accent)}
+  .doc{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 34px;line-height:1.7}
+  .doc h1{font-size:30px;letter-spacing:-.6px;margin-bottom:14px}
+  .doc h2{font-size:21px;margin:30px 0 10px;padding-top:10px;border-top:1px solid var(--line)}
+  .doc h3{font-size:17px;margin:22px 0 8px}
+  .doc p,.doc li{color:#dcdcdc}
+  .doc ul,.doc ol{padding-left:22px;margin:8px 0 14px}
+  .doc a{color:var(--accent);text-decoration:underline}
+  .doc code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px}
+  .doc pre{margin:12px 0 18px}
+  .doc pre code{background:none;border:0;padding:0;font-size:13px}
+  .doc blockquote{border-left:3px solid var(--accent);background:var(--bg2);padding:10px 16px;border-radius:0 8px 8px 0;margin:12px 0;color:var(--muted)}
+  .doc table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:14px}
+  .doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  .doc th{background:var(--bg2)}
+  .doc hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:36px 0 60px}
+  @media(max-width:860px){.g-wrap{grid-template-columns:1fr}.g-side{position:static}.doc{padding:22px 18px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a href="./" class="logo" style="display:flex;align-items:center;gap:10px"><img class="pfp" src="avatar.png" alt="" width="34" height="34" onerror="this.style.display='none'"><b style="font-weight:inherit"><i class="v" style="font-style:normal">Vick</i><span>dator</span></b></a>
+    <div class="menu">
+      <a href="./#networks">Networks</a>
+      <a href="./#services">Services</a>
+      <a href="./#chain">Endpoints</a>
+      <a href="guide.html">Guides</a>
+    </div>
+    <div class="navbtns"><a class="btn primary" href="./#networks">Stake with us</a></div>
+  </div>
+</nav>
+
+<main class="wrap" id="app"><p class="note" style="padding:40px 0">Loading…</p></main>
+
+<script src="assets/vendor/marked-12.0.2.min.js"></script>
+<script src="assets/vendor/purify-3.1.6.min.js"></script>
+<script>
+const app=document.getElementById("app");
+const q=new URLSearchParams(location.search);
+const gid=(q.get("g")||"").replace(/[^a-z0-9-]/g,"");
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function getJSON(u){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error(u+" "+r.status);return r.json();}
+
+/* no guide chosen: list all guides */
+async function showList(){
+  let list=[];
+  try{list=await getJSON("guides/list.json");}catch(e){}
+  document.title="Guides | Vickdator";
+  app.innerHTML=`<div class="sec-head" style="margin-top:40px"><div><h2>Guides</h2><p>Tested step-by-step guides for running nodes and validators.</p></div></div>
+    <div class="list">${list.map(g=>`<a class="svc" href="guide.html?g=${esc(g.id)}"><h3>${esc(g.title)}</h3><ul><li>${esc(g.network||"")}</li></ul></a>`).join("")||'<p class="note">No guides yet.</p>'}</div>`;
+}
+
+/* one guide */
+let IDX=null;
+async function showGuide(){
+  try{IDX=await getJSON(`guides/${gid}/index.json`);}catch(e){app.innerHTML='<p class="note" style="padding:40px 0">Guide not found.</p>';return;}
+  const page=(q.get("p")||IDX.pages[0].file);
+  await renderPage(IDX.pages.some(p=>p.file===page)?page:IDX.pages[0].file,false);
+}
+
+function fixLinks(root,current){
+  const base=`${IDX.repo}/blob/${IDX.branch}/`;
+  root.querySelectorAll("a[href]").forEach(a=>{
+    const h=a.getAttribute("href");
+    if(/^(https?:|mailto:|#)/.test(h)){ if(/^https?:/.test(h)){a.target="_blank";a.rel="noopener";} return; }
+    const file=h.split("#")[0];
+    if(IDX.pages.some(p=>p.file===file)){ a.href=`guide.html?g=${gid}&p=${encodeURIComponent(file)}`;
+      a.onclick=ev=>{ev.preventDefault();renderPage(file,true);}; }
+    else { a.href=base+h; a.target="_blank"; a.rel="noopener"; }   /* scripts etc. -> GitHub */
+  });
+  root.querySelectorAll("img[src]").forEach(i=>{const s=i.getAttribute("src");
+    if(!/^https?:/.test(s)) i.src=`${IDX.repo.replace("github.com","raw.githubusercontent.com")}/${IDX.branch}/${s}`;});
+  root.querySelectorAll("pre").forEach(pre=>{const b=document.createElement("button");b.className="copy";b.textContent="Copy";
+    b.onclick=()=>navigator.clipboard.writeText(pre.innerText.replace(/^Copy\s*/,"")).then(()=>{b.textContent="Copied";b.classList.add("ok");setTimeout(()=>{b.textContent="Copy";b.classList.remove("ok")},1500)});
+    pre.prepend(b);});
+}
+
+async function renderPage(file,push){
+  const r=await fetch(`guides/${gid}/${encodeURIComponent(file)}`,{cache:"no-cache"});
+  const md=r.ok?await r.text():"# Page not found";
+  const html=DOMPurify.sanitize(marked.parse(md));
+  const i=IDX.pages.findIndex(p=>p.file===file), prev=IDX.pages[i-1], next=IDX.pages[i+1];
+  const upd=new Date(IDX.updated).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
+  app.innerHTML=`<div class="g-wrap">
+    <aside class="g-side"><h3>${esc(IDX.title)}</h3><small>${esc(IDX.network)} · updated ${esc(upd)}</small>
+      ${IDX.pages.map(p=>`<a href="guide.html?g=${gid}&p=${encodeURIComponent(p.file)}" data-f="${esc(p.file)}" class="${p.file===file?"on":""}">${esc(p.file.toLowerCase()==="readme.md"?"Overview":p.title)}</a>`).join("")}
+      <div class="src">Source: <a href="${esc(IDX.repo)}" target="_blank" rel="noopener">GitHub</a> · <a href="guide.html">All guides</a></div>
+    </aside>
+    <article class="doc">${html}
+      <div class="pager">${prev?`<a class="btn" data-f="${esc(prev.file)}" href="#">← ${esc(prev.title)}</a>`:"<span></span>"}
+        ${next?`<a class="btn primary" data-f="${esc(next.file)}" href="#">${esc(next.title)} →</a>`:""}</div>
+    </article></div>`;
+  fixLinks(app.querySelector(".doc"),file);
+  app.querySelectorAll(".g-side a[data-f], .pager a[data-f]").forEach(a=>a.onclick=ev=>{ev.preventDefault();renderPage(a.dataset.f,true);});
+  document.title=`${IDX.pages[i].title} | ${IDX.title}`;
+  if(push) history.pushState({file},"",`guide.html?g=${gid}&p=${encodeURIComponent(file)}`);
+  window.scrollTo(0,0);
+}
+window.onpopstate=e=>{ if(e.state&&e.state.file) renderPage(e.state.file,false); };
+
+gid?showGuide():showList();
+</script>
+</body>
+</html>
