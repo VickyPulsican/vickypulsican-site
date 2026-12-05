@@ -6,13 +6,17 @@ For each guide: clone/fetch the repo, and if it changed, publish its .md files t
 WEB_DIR/guides/<id>/ together with an index.json the guide page reads.
 Run by update-site.sh every 5 minutes.
 """
-import json, os, re, shutil, subprocess, sys, time
+import json, os, re, shutil, subprocess, sys, time, urllib.request
 
 REPO_DIR = os.environ.get("REPO_DIR", "/opt/vickypulsican-site")
 WEB_DIR = os.environ.get("WEB_DIR", "/var/www/gl1infra")
 CACHE = os.environ.get("GUIDE_CACHE", "/opt/vickypulsican-guides")
 LOG = os.environ.get("LOG", "/var/log/vickypulsican-site.log")
 FORCE = "--force" in sys.argv
+OWNER = os.environ.get("GUIDE_OWNER", "VickyPulsican")
+TOPIC = os.environ.get("GUIDE_TOPIC", "vickypulsican-guide")
+SKIP = {"vickypulsican-guide", "vickypulsican-site"}       # infra repos, not guides
+DISCOVER_EVERY = 15 * 60                                   # GitHub API at most every 15 min
 SAFE_ID = re.compile(r"^[a-z0-9-]{1,40}$")
 SAFE_REPO = re.compile(r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$")
 
@@ -30,8 +34,41 @@ def title_of(path, fallback):
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
             if line.startswith("# "):
-                return line[2:].strip()
+                return re.split(r"\s+[—–|]\s+", line[2:].strip())[0]
     return fallback
+
+
+def discover():
+    """Public repos of OWNER with topic TOPIC -> {name: default_branch}. Cached; on error the cache is used."""
+    cache = os.path.join(CACHE, ".discovered.json")
+    try:
+        if time.time() - os.path.getmtime(cache) < DISCOVER_EVERY and not FORCE:
+            return json.load(open(cache))
+    except OSError:
+        pass
+    try:
+        found, page = {}, 1
+        while page < 20:
+            req = urllib.request.Request(
+                f"https://api.github.com/users/{OWNER}/repos?per_page=100&page={page}&type=owner",
+                headers={"Accept": "application/vnd.github+json", "User-Agent": "guide-sync"})
+            data = json.load(urllib.request.urlopen(req, timeout=20))
+            if not data:
+                break
+            for r in data:
+                if TOPIC in r.get("topics", []) and r["name"] not in SKIP and not r.get("private") and not r.get("archived"):
+                    found[r["name"]] = r.get("default_branch") or "main"
+            page += 1
+        os.makedirs(CACHE, exist_ok=True)
+        with open(cache, "w") as f:
+            json.dump(found, f)
+        return found
+    except Exception as e:
+        log(f"discover: GitHub API error {e}, using last list")
+        try:
+            return json.load(open(cache))
+        except OSError:
+            return {}
 
 
 def order_key(name):
@@ -58,12 +95,14 @@ def sync(gid, cfg):
     if before == after and os.path.isfile(os.path.join(out, "index.json")) and not FORCE:
         return
 
-    pages = sorted((n for n in os.listdir(src) if n.lower().endswith(".md")), key=order_key)
+    pages = sorted((n for n in os.listdir(src) if n.lower().endswith(".md") and n.lower() != "summary.md"), key=order_key)
     tmp = out + ".tmp"
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
     for name in pages:
         shutil.copyfile(os.path.join(src, name), os.path.join(tmp, name))
+    if "README.md" in pages and not cfg.get("title"):
+        cfg["title"] = title_of(os.path.join(src, "README.md"), gid)
     index = {
         "id": gid,
         "title": cfg.get("title", gid),
@@ -88,11 +127,23 @@ def sync(gid, cfg):
 def main():
     with open(os.path.join(REPO_DIR, "data.json")) as f:
         guides = json.load(f).get("guides", {})
+    # every repo with the topic is a guide too; data.json entries win (custom id/title/network)
+    known = {c.get("repo", "").rstrip("/").lower() for c in guides.values()}
+    for name, branch in sorted(discover().items()):
+        url = f"https://github.com/{OWNER}/{name}"
+        gid = name.lower()
+        if url.lower() not in known and gid not in guides:
+            guides[gid] = {"repo": url, "branch": branch}
     os.makedirs(os.path.join(WEB_DIR, "guides"), exist_ok=True)
     listing = []
     for gid, cfg in guides.items():
         try:
             sync(gid, cfg)
+            if not cfg.get("title"):   # unchanged repo: take the title from its published index
+                try:
+                    cfg["title"] = json.load(open(os.path.join(WEB_DIR, "guides", gid, "index.json")))["title"]
+                except Exception:
+                    pass
             listing.append({"id": gid, "title": cfg.get("title", gid), "network": cfg.get("network", "")})
         except Exception as e:  # one broken guide must not stop the others
             log(f"{gid}: ERROR {e}")
