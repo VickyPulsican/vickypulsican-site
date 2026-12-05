@@ -22,7 +22,7 @@ fi
 mkdir -p "$WEB_DIR"
 
 # 2. web server (skipped when a vhost already serves WEB_DIR, e.g. the current server)
-if [ "$MAKE_VHOST" = "yes" ] || { [ "$MAKE_VHOST" = "auto" ] && ! grep -rqs "DocumentRoot $WEB_DIR" /etc/apache2/sites-enabled/; }; then
+if [ "$MAKE_VHOST" = "yes" ] || { [ "$MAKE_VHOST" = "auto" ] && ! grep -RqsE "DocumentRoot[[:space:]]+\"?$WEB_DIR/?\"?[[:space:]]*$" /etc/apache2/sites-enabled/; }; then
   cat > /etc/apache2/sites-available/vickdator-site.conf <<VH
 <VirtualHost *:80>
     ServerName $DOMAIN
