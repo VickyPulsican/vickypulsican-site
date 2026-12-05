@@ -96,6 +96,17 @@
       "commission": "—",
       "role": "Validator",
       "stake": ""
+    },
+    {
+      "name": "GenLayer",
+      "links": {},
+      "logo": "logos/genlayer.png",
+      "short": "GL",
+      "type": "testnet",
+      "status": "active",
+      "commission": "—",
+      "role": "Clarke testnet validator",
+      "stake": ""
     }
   ],
   "chains": {
