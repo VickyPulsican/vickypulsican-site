@@ -7,7 +7,7 @@ set -euo pipefail
 REPO_URL="${REPO_URL:-https://github.com/VickyPulsican/vickypulsican-site.git}"
 REPO_DIR="${REPO_DIR:-/opt/vickypulsican-site}"
 WEB_DIR="${WEB_DIR:-/var/www/gl1infra}"
-DOMAIN="${DOMAIN:-gl1infra.online}"
+DOMAIN="${DOMAIN:-vickypulsican.com}"
 MAKE_VHOST="${MAKE_VHOST:-auto}"     # auto = only if no vhost serves $WEB_DIR yet
 
 apt-get update -qq

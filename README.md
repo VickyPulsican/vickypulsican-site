@@ -1,7 +1,7 @@
 # Vicky_Pulsican website
 
 Website of **Vicky_Pulsican** — independent validator and public infrastructure.
-Live: https://gl1infra.online
+Live: https://vickypulsican.com
 
 ## How it works
 ```
