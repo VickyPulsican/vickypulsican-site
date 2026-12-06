@@ -182,11 +182,11 @@
       "endpoints": [
         [
           "RPC",
-          "https://luxa-rpc.gl1infra.online"
+          "https://luxa-rpc.vickypulsican.com"
         ],
         [
           "REST API",
-          "https://luxa-api.gl1infra.online"
+          "https://luxa-api.vickypulsican.com"
         ]
       ],
       "backup": [],
