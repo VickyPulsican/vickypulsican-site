@@ -63,7 +63,9 @@
     },
     {
       "name": "MuCoin",
-      "links": {},
+      "links": {
+        "discord": "https://discord.gg/P7ksdWXqp"
+      },
       "logo": "logos/mucoin.png",
       "short": "MU",
       "type": "mainnet",
@@ -74,7 +76,10 @@
     },
     {
       "name": "Worrell",
-      "links": {},
+      "links": {
+        "web": "https://worrellchain.com",
+        "telegram": "https://t.me/worrellvalidators"
+      },
       "logo": "logos/worrell.png",
       "short": "WR",
       "type": "testnet",
@@ -85,7 +90,9 @@
     },
     {
       "name": "Atlas DePIN",
-      "links": {},
+      "links": {
+        "discord": "https://discord.gg/pRaDWGgD"
+      },
       "logo": "logos/atlas.png",
       "short": "AT",
       "type": "testnet",
@@ -96,7 +103,11 @@
     },
     {
       "name": "Gno.land",
-      "links": {},
+      "links": {
+        "web": "https://gno.land",
+        "x": "https://x.com/_gnoland",
+        "discord": "https://discord.gg/C6mPAHMg5"
+      },
       "logo": "logos/gnoland.png",
       "short": "GN",
       "type": "testnet",
@@ -107,7 +118,11 @@
     },
     {
       "name": "GenLayer",
-      "links": {},
+      "links": {
+        "web": "https://genlayer.com",
+        "x": "https://x.com/GenLayer",
+        "discord": "https://discord.gg/zJ6cdMHvC"
+      },
       "logo": "logos/genlayer.png",
       "short": "GL",
       "type": "testnet",
