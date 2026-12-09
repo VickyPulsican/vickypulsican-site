@@ -206,7 +206,7 @@ function html(list){
         ${bar()}
         <div class="net-btns">
           ${sbtn(n)}
-          ${n.guide?`<a class="btn" href="guide.html?g=${n.guide}">Guide</a>`:`<a class="btn" href="#chain">Services</a>`}
+          ${n.guide?`<a class="btn" href="guide.html?g=${n.guide}">Guide</a>`:""}${(!n.guide||n.chain)?`<a class="btn" href="#chain">Services</a>`:""}
         </div>
       </div>`).join("")+'</div>';
   return `<table><thead><tr><th>Network</th><th class="hide-sm">Role</th><th>Commission</th><th>Status</th><th></th></tr></thead><tbody>`+

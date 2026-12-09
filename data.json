@@ -14,7 +14,9 @@
       "status": "active",
       "commission": "5%",
       "role": "Validator + 2 public RPC",
-      "stake": "https://ping.pub/genesisL1/staking/genesisvaloper1hvan9p4ghg6xz26ksgw9vkhghkvxfq0shh60n2"
+      "stake": "https://ping.pub/genesisL1/staking/genesisvaloper1hvan9p4ghg6xz26ksgw9vkhghkvxfq0shh60n2",
+      "guide": "genesisl1-validator-guide",
+      "chain": true
     },
     {
       "name": "LUXA Network",
