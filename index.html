@@ -191,7 +191,7 @@ const ICONS={
  discord:'<svg viewBox="0 0 24 24"><path d="M19.3 5.3A17 17 0 0 0 15 4l-.5 1a15.7 15.7 0 0 0-5 0L9 4a17 17 0 0 0-4.3 1.3C2 9.4 1.3 13.3 1.6 17.2A17.2 17.2 0 0 0 6.9 20l1.1-1.8c-.6-.2-1.2-.5-1.8-.9l.4-.3a12.2 12.2 0 0 0 10.8 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17.1 17.1 0 0 0 5.3-2.8c.4-4.5-.7-8.4-3.1-11.9ZM8.5 14.8c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg>',
  telegram:'<svg viewBox="0 0 24 24"><path d="M21.9 4.6 18.8 19.3c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.2.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.8 13.2 2.1 11.7c-1-.3-1-1 .2-1.5l18.4-7.1c.8-.3 1.6.2 1.2 1.5Z"/></svg>'
 };
-const socials=n=>{const l=n.links||{};const k=["web","x","telegram"].filter(x=>l[x]);
+const socials=n=>{const l=n.links||{};const k=["web","x","telegram","discord"].filter(x=>l[x]);
   return k.length?`<div class="socials">${k.map(x=>`<a href="${l[x]}" target="_blank" rel="noopener" title="${x}">${ICONS[x]}</a>`).join("")}</div>`:"";};
 const sbtn=n=>n.stake==="none"?`<span class="btn" style="opacity:.55;cursor:default">No delegation</span>`:`<a class="btn primary" href="${n.stake||"#"}" ${n.stake?`target="_blank" rel="noopener"`:""}>Stake</a>`;
 const bar=()=>'<div class="bar">'+'<i></i>'.repeat(30)+'</div>';

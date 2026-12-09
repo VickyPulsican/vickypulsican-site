@@ -21,7 +21,8 @@
       "links": {
         "web": "https://luxaecosystem.xyz",
         "x": "https://x.com/luxaecosystem",
-        "telegram": "https://t.me/LuxaCommunity"
+        "telegram": "https://t.me/LuxaCommunity",
+        "discord": "https://discord.gg/HTS2A7JAu"
       },
       "logo": "logos/luxa.png",
       "short": "LX",
@@ -33,7 +34,9 @@
     },
     {
       "name": "NexaRail",
-      "links": {},
+      "links": {
+        "discord": "https://discord.gg/HAGnVCKca"
+      },
       "logo": "logos/nexarail.png",
       "short": "NX",
       "type": "mainnet",
@@ -44,7 +47,12 @@
     },
     {
       "name": "Redbelly",
-      "links": {},
+      "links": {
+        "web": "https://redbelly.network",
+        "x": "https://x.com/RedbellyNetwork",
+        "telegram": "https://t.me/redbellychat",
+        "discord": "https://discord.gg/WB6wemXWM"
+      },
       "logo": "logos/redbelly.png",
       "short": "RB",
       "type": "mainnet",

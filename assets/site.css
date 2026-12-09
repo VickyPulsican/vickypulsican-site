@@ -119,9 +119,9 @@
   @keyframes mq{to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion:reduce){.mq-track{animation:none}}
   /* social icons */
-  .socials{display:flex;gap:6px;margin-top:2px}
-  .socials a{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted);border:1px solid var(--line);background:var(--bg2)}
-  .socials a:hover{color:var(--text);border-color:#3a3a3a}
+  .socials{display:flex;gap:8px;margin-top:4px}
+  .socials a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--muted);border:1px solid #4a4a4a;background:transparent;transition:color .15s,border-color .15s,background .15s}
+  .socials a:hover{color:#fff;border-color:var(--accent);background:rgba(220,38,38,.12)}
   .socials svg{width:15px;height:15px;fill:currentColor}
   /* table view */
   table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
