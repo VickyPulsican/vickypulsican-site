@@ -84,8 +84,25 @@ async function showList(){
   await nets();
   document.title="Guides | Vicky_Pulsican";
   app.innerHTML=`<div class="sec-head" style="margin-top:40px"><div><h2>Guides</h2><p>Tested step-by-step guides for running nodes and validators.</p></div></div>
-    <div class="list">${list.map(g=>`<a class="svc gcard" href="guide.html?g=${esc(g.id)}">${(n=>glogo(n,"glogo")+`<div><h3>${esc(g.title)}</h3><ul><li>${esc(g.network||(n&&n.name)||"")}</li></ul></div>`)(netFor(g))}</a>`).join("")||'<p class="note">No guides yet.</p>'}</div>`;
+    ${groupGuides(list)}`;
 }
+
+/* guides grouped by network: one section per project (mainnet first), cards inside */
+function groupGuides(list){
+  if(!list.length) return '<p class="note">No guides yet.</p>';
+  const groups=new Map();
+  for(const g of list){const n=netFor(g); const k=n?n.name:"Other"; if(!groups.has(k))groups.set(k,{n,items:[]}); groups.get(k).items.push(g);}
+  const rank=k=>{const i=NETS.findIndex(n=>n.name===k); if(i<0)return 9999; return (NETS[i].type==="testnet"?1000:0)+i;};
+  const card=g=>`<a class="svc gcard" href="guide.html?g=${esc(g.id)}"><div><h3>${esc(g.title)}</h3><ul><li>${esc(gdesc(g))}</li></ul></div></a>`;
+  return [...groups.entries()].sort((a,b)=>rank(a[0])-rank(b[0])).map(([k,{n,items}])=>`
+    <section class="gsec">
+      <div class="gsec-head">${glogo(n,"glogo")}<div><h3>${esc(n?n.name.replace(/ Network$/,""):k)}</h3><small>${n?esc((n.type||"")+" · "+(n.role||"")):""}</small></div>
+        ${n&&n.stake&&n.stake!=="none"?`<a class="btn" href="${esc(n.stake)}" target="_blank" rel="noopener">Stake</a>`:""}</div>
+      <div class="list">${items.sort((a,b)=>(gdesc(a)!=="Setup guide")-(gdesc(b)!=="Setup guide")||a.title.localeCompare(b.title)).map(card).join("")}</div>
+    </section>`).join("");
+}
+function gdesc(g){const t=String(g.title||"").toLowerCase();
+  return /bot|monitor/.test(t)?"Monitoring":/watchtower|uptime/.test(t)?"Uptime tool":/infra|endpoint|rpc/.test(t)?"Public endpoints":/validator|node|setup/.test(t)?"Setup guide":"Guide";}
 
 /* one guide */
 let IDX=null;
