@@ -60,7 +60,7 @@ def discover():
                 break
             for r in data:
                 if TOPIC in r.get("topics", []) and r["name"] not in SKIP and not r.get("private") and not r.get("archived"):
-                    found[r["name"]] = r.get("default_branch") or "main"
+                    found[r["name"]] = {"branch": r.get("default_branch") or "main", "topics": r.get("topics", [])}
             page += 1
         os.makedirs(CACHE, exist_ok=True)
         with open(cache, "w") as f:
@@ -132,16 +132,35 @@ def main():
         guides = json.load(f).get("guides", {})
     # every repo with the topic is a guide too; data.json entries win (custom id/title/network)
     known = {c.get("repo", "").rstrip("/").lower() for c in guides.values()}
-    for name, branch in sorted(discover().items()):
+    with open(os.path.join(REPO_DIR, "data.json")) as f:
+        networks = json.load(f).get("networks", [])
+    norm = lambda x: re.sub(r"[^a-z0-9]", "", str(x).lower())
+    def net_from_topics(topics):
+        """a repo topic such as `genesisl1` or `luxa` names the network of the guide"""
+        t = {norm(x) for x in topics}
+        for n in networks:
+            keys = {norm(n["name"]), norm(re.sub(r"(?i)\s+network$", "", n["name"]))}
+            if keys & t:
+                return n["name"]
+        return ""
+    for name, info in sorted(discover().items()):
+        if isinstance(info, str):          # cache written by an older version
+            info = {"branch": info, "topics": []}
         url = f"https://github.com/{OWNER}/{name}"
         gid = name.lower()
         if url.lower() not in known and gid not in guides:
-            guides[gid] = {"repo": url, "branch": branch}
+            guides[gid] = {"repo": url, "branch": info["branch"], "network": net_from_topics(info.get("topics", []))}
     os.makedirs(os.path.join(WEB_DIR, "guides"), exist_ok=True)
     listing = []
     for gid, cfg in guides.items():
         try:
             sync(gid, cfg)
+            idx_path = os.path.join(WEB_DIR, "guides", gid, "index.json")
+            if cfg.get("network") and os.path.exists(idx_path):   # keep the network in an unchanged index up to date
+                idx = json.load(open(idx_path))
+                if idx.get("network") != cfg["network"]:
+                    idx["network"] = cfg["network"]
+                    json.dump(idx, open(idx_path, "w"), indent=1)
             if not cfg.get("title"):   # unchanged repo: take the title from its published index
                 try:
                     cfg["title"] = json.load(open(os.path.join(WEB_DIR, "guides", gid, "index.json")))["title"]
