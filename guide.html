@@ -65,19 +65,33 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 
 async function getJSON(u){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error(u+" "+r.status);return r.json();}
 
+/* network logo for a guide: data.json network by name, else the first network named in the guide title */
+let NETS=null;
+async function nets(){if(!NETS){try{NETS=(await getJSON("data.json")).networks||[];}catch(e){NETS=[];}}return NETS;}
+function netFor(g){
+  const lc=x=>String(x||"").toLowerCase();
+  return NETS.find(n=>g.network&&lc(n.name)===lc(g.network))
+      || NETS.slice().sort((a,b)=>b.name.length-a.name.length).find(n=>lc(g.title).includes(lc(n.name).replace(/ network$/,"")))
+      || null;
+}
+const glogo=(n,cls)=>{const ini=esc((n&&n.short)||"?");
+  return n&&n.logo?`<span class="${cls}"><img src="${esc(n.logo)}" alt="" onerror="this.parentNode.textContent='${ini}'"></span>`:`<span class="${cls}">${ini}</span>`;};
+
 /* no guide chosen: list all guides */
 async function showList(){
   let list=[];
   try{list=await getJSON("guides/list.json");}catch(e){}
+  await nets();
   document.title="Guides | Vicky_Pulsican";
   app.innerHTML=`<div class="sec-head" style="margin-top:40px"><div><h2>Guides</h2><p>Tested step-by-step guides for running nodes and validators.</p></div></div>
-    <div class="list">${list.map(g=>`<a class="svc" href="guide.html?g=${esc(g.id)}"><h3>${esc(g.title)}</h3><ul><li>${esc(g.network||"")}</li></ul></a>`).join("")||'<p class="note">No guides yet.</p>'}</div>`;
+    <div class="list">${list.map(g=>`<a class="svc gcard" href="guide.html?g=${esc(g.id)}">${(n=>glogo(n,"glogo")+`<div><h3>${esc(g.title)}</h3><ul><li>${esc(g.network||(n&&n.name)||"")}</li></ul></div>`)(netFor(g))}</a>`).join("")||'<p class="note">No guides yet.</p>'}</div>`;
 }
 
 /* one guide */
 let IDX=null;
 async function showGuide(){
   try{IDX=await getJSON(`guides/${gid}/index.json`);}catch(e){app.innerHTML='<p class="note" style="padding:40px 0">Guide not found.</p>';return;}
+  await nets(); IDX.net=netFor(IDX);
   const page=(q.get("p")||IDX.pages[0].file);
   await renderPage(IDX.pages.some(p=>p.file===page)?page:IDX.pages[0].file,false);
 }
@@ -106,7 +120,7 @@ async function renderPage(file,push){
   const i=IDX.pages.findIndex(p=>p.file===file), prev=IDX.pages[i-1], next=IDX.pages[i+1];
   const upd=new Date(IDX.updated).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
   app.innerHTML=`<div class="g-wrap">
-    <aside class="g-side"><h3>${esc(IDX.title)}</h3><small>${esc(IDX.network)} · updated ${esc(upd)}</small>
+    <aside class="g-side">${glogo(IDX.net,"glogo big")}<h3>${esc(IDX.title)}</h3><small>${esc(IDX.network||(IDX.net&&IDX.net.name)||"")} · updated ${esc(upd)}</small>
       ${IDX.pages.map(p=>`<a href="guide.html?g=${gid}&p=${encodeURIComponent(p.file)}" data-f="${esc(p.file)}" class="${p.file===file?"on":""}">${esc(p.file.toLowerCase()==="readme.md"?"Overview":p.title)}</a>`).join("")}
       <div class="src">Source: <a href="${esc(IDX.repo)}" target="_blank" rel="noopener">GitHub</a> · <a href="guide.html">All guides</a></div>
     </aside>
