@@ -28,6 +28,8 @@ publish_site() {
   rsync -a --exclude '.git' --exclude 'scripts/' --exclude 'README.md' --exclude '.gitignore' \
         "$REPO_DIR"/ "$WEB_DIR"/
   find "$WEB_DIR" -maxdepth 2 -type f -not -path "$WEB_DIR/guides/*" -exec chmod 644 {} +
+  # cache-busting: browsers fetch the new CSS after every publish
+  sed -i -E "s#(assets/site\.css)(\?v=[^\"]*)?\"#\1?v=${new:0:7}\"#" "$WEB_DIR"/*.html 2>/dev/null || true
   echo "$(date -u +%FT%TZ) published $old -> $new" >> "$LOG"
 }
 

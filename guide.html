@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261209">
 <style>
   .g-wrap{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:36px 0 60px}
   .g-side{position:sticky;top:84px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -75,7 +75,7 @@ function netFor(g){
       || null;
 }
 const glogo=(n,cls)=>{const ini=esc((n&&n.short)||"?");
-  return n&&n.logo?`<span class="${cls}"><img src="${esc(n.logo)}" alt="" onerror="this.parentNode.textContent='${ini}'"></span>`:`<span class="${cls}">${ini}</span>`;};
+  return n&&n.logo?`<span class="${cls}"><img src="${esc(n.logo)}" alt="" width="52" height="52" onerror="this.parentNode.textContent='${ini}'"></span>`:`<span class="${cls}">${ini}</span>`;};
 
 /* no guide chosen: list all guides */
 async function showList(){
