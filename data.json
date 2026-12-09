@@ -1,5 +1,5 @@
 {
-  "_readme": "Edit this file to change the website. networks = cards/table/banner; chains = Chain services section. links: web, x, telegram. stake: URL, \"\" (no link yet) or \"none\" (no delegation). guides: id -> GitHub repo whose .md files are shown on guide.html?g=id (synced by the server).",
+  "_readme": "Edit this file to change the website. networks = cards/table/banner; chains = Chain services section. links: web, x, telegram. stake: URL, \"\" (no link yet) or \"none\" (no delegation). Guides come from the vickypulsican-guide repo (guides/mainnet|testnet/<network>/<guide>/), see guides_source; a network's \"guide\" is the id <network>-<guide> for its card button.",
   "networks": [
     {
       "name": "GenesisL1",
@@ -15,7 +15,7 @@
       "commission": "5%",
       "role": "Validator + 2 public RPC",
       "stake": "https://ping.pub/genesisL1/staking/genesisvaloper1hvan9p4ghg6xz26ksgw9vkhghkvxfq0shh60n2",
-      "guide": "genesisl1-validator-guide",
+      "guide": "genesisl1-validator",
       "chain": true
     },
     {
@@ -132,7 +132,7 @@
       "commission": "—",
       "role": "Clarke testnet validator",
       "stake": "",
-      "guide": "genlayer"
+      "guide": "genlayer-clarke-validator"
     }
   ],
   "chains": {
@@ -225,12 +225,9 @@
       }
     }
   },
-  "guides": {
-    "genlayer": {
-      "title": "GenLayer Clarke Validator",
-      "network": "GenLayer",
-      "repo": "https://github.com/VickyPulsican/genlayer-clarke-validator",
-      "branch": "main"
-    }
+  "guides_source": {
+    "repo": "https://github.com/VickyPulsican/vickypulsican-guide",
+    "branch": "main",
+    "dir": "guides"
   }
 }

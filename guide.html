@@ -114,7 +114,7 @@ async function showGuide(){
 }
 
 function fixLinks(root,current){
-  const base=`${IDX.repo}/blob/${IDX.branch}/`;
+  const sub=IDX.path?IDX.path.replace(/\/$/,"")+"/":""; const base=`${IDX.repo}/blob/${IDX.branch}/${sub}`;
   root.querySelectorAll("a[href]").forEach(a=>{
     const h=a.getAttribute("href");
     if(/^(https?:|mailto:|#)/.test(h)){ if(/^https?:/.test(h)){a.target="_blank";a.rel="noopener";} return; }
@@ -124,7 +124,7 @@ function fixLinks(root,current){
     else { a.href=base+h; a.target="_blank"; a.rel="noopener"; }   /* scripts etc. -> GitHub */
   });
   root.querySelectorAll("img[src]").forEach(i=>{const s=i.getAttribute("src");
-    if(!/^https?:/.test(s)) i.src=`${IDX.repo.replace("github.com","raw.githubusercontent.com")}/${IDX.branch}/${s}`;});
+    if(!/^https?:/.test(s)) i.src=`${IDX.repo.replace("github.com","raw.githubusercontent.com")}/${IDX.branch}/${IDX.path?IDX.path.replace(/\/$/,"")+"/":""}${s}`;});
   root.querySelectorAll("pre").forEach(pre=>{const b=document.createElement("button");b.className="copy";b.textContent="Copy";
     b.onclick=()=>navigator.clipboard.writeText(pre.innerText.replace(/^Copy\s*/,"")).then(()=>{b.textContent="Copied";b.classList.add("ok");setTimeout(()=>{b.textContent="Copy";b.classList.remove("ok")},1500)});
     pre.prepend(b);});
@@ -139,7 +139,7 @@ async function renderPage(file,push){
   app.innerHTML=`<div class="g-wrap">
     <aside class="g-side">${glogo(IDX.net,"glogo big")}<h3>${esc(IDX.title)}</h3><small>${esc(IDX.network||(IDX.net&&IDX.net.name)||"")} · updated ${esc(upd)}</small>
       ${IDX.pages.map(p=>`<a href="guide.html?g=${gid}&p=${encodeURIComponent(p.file)}" data-f="${esc(p.file)}" class="${p.file===file?"on":""}">${esc(p.file.toLowerCase()==="readme.md"?"Overview":p.title)}</a>`).join("")}
-      <div class="src">Source: <a href="${esc(IDX.repo)}" target="_blank" rel="noopener">GitHub</a> · <a href="guide.html">All guides</a></div>
+      <div class="src">Source: <a href="${esc(IDX.repo+(IDX.path?"/tree/"+IDX.branch+"/"+IDX.path:""))}" target="_blank" rel="noopener">GitHub</a> · <a href="guide.html">All guides</a></div>
     </aside>
     <article class="doc">${html}
       <div class="pager">${prev?`<a class="btn" data-f="${esc(prev.file)}" href="#">← ${esc(prev.title)}</a>`:"<span></span>"}

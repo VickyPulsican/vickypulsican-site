@@ -1,29 +1,32 @@
 #!/usr/bin/env python3
-"""Copy node guides (Markdown) from their GitHub repos into the website.
+"""Publish the guides from the single guides repo (vickypulsican-guide) on the website.
 
-Reads data.json -> "guides": { "<id>": {"repo": "...", "branch": "main", "title": "..."} }
-For each guide: clone/fetch the repo, and if it changed, publish its .md files to
-WEB_DIR/guides/<id>/ together with an index.json the guide page reads.
-Run by update-site.sh every 5 minutes.
+Source layout (same repo GitBook uses):
+  guides/mainnet/<network>/<guide>/README.md + 01-....md ...
+  guides/testnet/<network>/<guide>/...
+  guides/<section>/<guide>/...          (other sections, e.g. wiki; no network)
+
+Each guide folder becomes WEB_DIR/guides/<network>-<guide>/ with its pages, images and an index.json
+that guide.html reads; guides/list.json lists them all. Runs from update-site.sh every 5 minutes and
+only copies when the guides repo has a new commit (or with --force).
 """
-import json, os, re, shutil, subprocess, sys, time, urllib.request
+import json, os, re, shutil, subprocess, sys, time
 
 REPO_DIR = os.environ.get("REPO_DIR", "/opt/vickypulsican-site")
 WEB_DIR = os.environ.get("WEB_DIR", "/var/www/gl1infra")
 CACHE = os.environ.get("GUIDE_CACHE", "/opt/vickypulsican-guides")
 LOG = os.environ.get("LOG", "/var/log/vickypulsican-site.log")
 FORCE = "--force" in sys.argv
-OWNER = os.environ.get("GUIDE_OWNER", "VickyPulsican")
-TOPIC = os.environ.get("GUIDE_TOPIC", "vickypulsican-guide")
-SKIP = {"vickypulsican-guide", "vickypulsican-site"}       # infra repos, not guides
-DISCOVER_EVERY = 15 * 60                                   # GitHub API at most every 15 min
-SAFE_ID = re.compile(r"^[a-z0-9-]{1,40}$")
+DEFAULT_SOURCE = {"repo": "https://github.com/VickyPulsican/vickypulsican-guide", "branch": "main", "dir": "guides"}
+TYPES = ("mainnet", "testnet")
+IMG = re.compile(r"\.(png|jpe?g|gif|svg|webp)$", re.I)
 SAFE_REPO = re.compile(r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$")
+SAFE_PART = re.compile(r"^[a-z0-9][a-z0-9-]{0,40}$")
 
 
 def log(msg):
     with open(LOG, "a") as f:
-        f.write(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + " guides: " + msg + "\n")
+        f.write(time.strftime("%Y-%m-%dT%H:%M:%SZ ", time.gmtime()) + "guides: " + msg + "\n")
 
 
 def git(*args, cwd=None):
@@ -31,148 +34,131 @@ def git(*args, cwd=None):
 
 
 def title_of(path, fallback):
-    with open(path, encoding="utf-8", errors="replace") as f:
-        for line in f:
-            if line.startswith("# "):
-                return re.split(r"\s+[—–|]\s+", line[2:].strip())[0]
-            m = re.search(r"<h1[^>]*>(.*?)</h1>", line, re.I)   # README with an HTML title
-            if m and re.sub(r"<[^>]+>", "", m.group(1)).strip():
-                return re.split(r"\s+[—–|]\s+", re.sub(r"<[^>]+>", "", m.group(1)).strip())[0]
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                if line.startswith("# "):
+                    return re.split(r"\s+[—–|]\s+", line[2:].strip())[0]
+                m = re.search(r"<h1[^>]*>(.*?)</h1>", line, re.I)
+                if m and re.sub(r"<[^>]+>", "", m.group(1)).strip():
+                    return re.split(r"\s+[—–|]\s+", re.sub(r"<[^>]+>", "", m.group(1)).strip())[0]
+    except OSError:
+        pass
     return fallback
 
 
-def discover():
-    """Public repos of OWNER with topic TOPIC -> {name: default_branch}. Cached; on error the cache is used."""
-    cache = os.path.join(CACHE, ".discovered.json")
-    try:
-        if time.time() - os.path.getmtime(cache) < DISCOVER_EVERY and not FORCE:
-            return json.load(open(cache))
-    except OSError:
-        pass
-    try:
-        found, page = {}, 1
-        while page < 20:
-            req = urllib.request.Request(
-                f"https://api.github.com/users/{OWNER}/repos?per_page=100&page={page}&type=owner",
-                headers={"Accept": "application/vnd.github+json", "User-Agent": "guide-sync"})
-            data = json.load(urllib.request.urlopen(req, timeout=20))
-            if not data:
-                break
-            for r in data:
-                if TOPIC in r.get("topics", []) and r["name"] not in SKIP and not r.get("private") and not r.get("archived"):
-                    found[r["name"]] = {"branch": r.get("default_branch") or "main", "topics": r.get("topics", [])}
-            page += 1
-        os.makedirs(CACHE, exist_ok=True)
-        with open(cache, "w") as f:
-            json.dump(found, f)
-        return found
-    except Exception as e:
-        log(f"discover: GitHub API error {e}, using last list")
-        try:
-            return json.load(open(cache))
-        except OSError:
-            return {}
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", re.sub(r"(?i)\s+network$", "", name).lower()).strip("-")
 
 
 def order_key(name):
     return (0, "") if name.lower() == "readme.md" else (1, name.lower())
 
 
-def sync(gid, cfg):
-    repo = cfg.get("repo", "").rstrip("/")
-    branch = cfg.get("branch", "main")
-    if not SAFE_ID.match(gid) or not SAFE_REPO.match(repo + "/") or not re.match(r"^[A-Za-z0-9._/-]+$", branch):
-        log(f"{gid}: skipped (bad id/repo/branch)")
-        return
-    src = os.path.join(CACHE, gid)
-    if os.path.isdir(os.path.join(src, ".git")):
-        before = git("rev-parse", "HEAD", cwd=src)
-        git("fetch", "-q", "--depth", "1", "origin", branch, cwd=src)
-        git("reset", "-q", "--hard", "FETCH_HEAD", cwd=src)
-    else:
-        before = ""
-        os.makedirs(CACHE, exist_ok=True)
-        git("clone", "-q", "--depth", "1", "-b", branch, repo + ".git", src)
-    after = git("rev-parse", "HEAD", cwd=src)
-    out = os.path.join(WEB_DIR, "guides", gid)
-    if before == after and os.path.isfile(os.path.join(out, "index.json")) and not FORCE:
-        return
+def find_guides(root):
+    """(id, folder, network-slug) for every guide folder"""
+    out = []
+    for top in sorted(os.listdir(root)):
+        tdir = os.path.join(root, top)
+        if not os.path.isdir(tdir) or top.startswith(".") or top == "images":
+            continue
+        if top in TYPES:
+            for net in sorted(os.listdir(tdir)):
+                ndir = os.path.join(tdir, net)
+                if not os.path.isdir(ndir):
+                    continue
+                for g in sorted(os.listdir(ndir)):
+                    if os.path.isfile(os.path.join(ndir, g, "README.md")) and SAFE_PART.match(net) and SAFE_PART.match(g):
+                        out.append((f"{net}-{g}", os.path.join(ndir, g), net))
+        else:
+            for g in sorted(os.listdir(tdir)):
+                if os.path.isfile(os.path.join(tdir, g, "README.md")) and SAFE_PART.match(top) and SAFE_PART.match(g):
+                    out.append((f"{top}-{g}", os.path.join(tdir, g), ""))
+    return out
 
-    pages = sorted((n for n in os.listdir(src) if n.lower().endswith(".md") and n.lower() != "summary.md"), key=order_key)
-    tmp = out + ".tmp"
+
+def publish(gid, src, net_name, source, repo_root, commit):
+    dest = os.path.join(WEB_DIR, "guides", gid)
+    tmp = dest + ".tmp"
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
-    for name in pages:
-        shutil.copyfile(os.path.join(src, name), os.path.join(tmp, name))
-    if "README.md" in pages and not cfg.get("title"):
-        cfg["title"] = title_of(os.path.join(src, "README.md"), gid)
+    pages = sorted((n for n in os.listdir(src) if n.lower().endswith(".md") and n.lower() != "summary.md"), key=order_key)
+    for n in pages:
+        shutil.copy2(os.path.join(src, n), os.path.join(tmp, n))
+    for root, dirs, files in os.walk(src):
+        for f in files:
+            if IMG.search(f):
+                r = os.path.relpath(os.path.join(root, f), src)
+                os.makedirs(os.path.dirname(os.path.join(tmp, r)), exist_ok=True)
+                shutil.copy2(os.path.join(root, f), os.path.join(tmp, r))
     index = {
         "id": gid,
-        "title": cfg.get("title", gid),
-        "network": cfg.get("network", ""),
-        "repo": repo,
-        "branch": branch,
-        "commit": after,
+        "title": title_of(os.path.join(src, "README.md"), gid),
+        "network": net_name,
+        "repo": source["repo"].rstrip("/"),
+        "branch": source["branch"],
+        "path": os.path.relpath(src, repo_root).replace(os.sep, "/"),
+        "commit": commit[:7],
         "updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "pages": [{"file": n, "title": title_of(os.path.join(src, n), n[:-3])} for n in pages],
+        "pages": [{"file": n, "title": "Overview" if n.lower() == "readme.md" else title_of(os.path.join(src, n), n[:-3])} for n in pages],
     }
     with open(os.path.join(tmp, "index.json"), "w") as f:
         json.dump(index, f, indent=1)
     for root, dirs, files in os.walk(tmp):
-        for fn in files:
-            os.chmod(os.path.join(root, fn), 0o644)
-    os.chmod(tmp, 0o755)
-    shutil.rmtree(out, ignore_errors=True)
-    os.rename(tmp, out)
-    log(f"{gid}: published {after[:7]} ({len(pages)} pages)")
+        for f in files:
+            os.chmod(os.path.join(root, f), 0o644)
+    shutil.rmtree(dest, ignore_errors=True)
+    os.rename(tmp, dest)
+    return index
 
 
 def main():
     with open(os.path.join(REPO_DIR, "data.json")) as f:
-        guides = json.load(f).get("guides", {})
-    # every repo with the topic is a guide too; data.json entries win (custom id/title/network)
-    known = {c.get("repo", "").rstrip("/").lower() for c in guides.values()}
-    with open(os.path.join(REPO_DIR, "data.json")) as f:
-        networks = json.load(f).get("networks", [])
-    norm = lambda x: re.sub(r"[^a-z0-9]", "", str(x).lower())
-    def net_from_topics(topics):
-        """a repo topic such as `genesisl1` or `luxa` names the network of the guide"""
-        t = {norm(x) for x in topics}
-        for n in networks:
-            keys = {norm(n["name"]), norm(re.sub(r"(?i)\s+network$", "", n["name"]))}
-            if keys & t:
-                return n["name"]
-        return ""
-    for name, info in sorted(discover().items()):
-        if isinstance(info, str):          # cache written by an older version
-            info = {"branch": info, "topics": []}
-        url = f"https://github.com/{OWNER}/{name}"
-        gid = name.lower()
-        if url.lower() not in known and gid not in guides:
-            guides[gid] = {"repo": url, "branch": info["branch"], "network": net_from_topics(info.get("topics", []))}
+        data = json.load(f)
+    source = {**DEFAULT_SOURCE, **(data.get("guides_source") or {})}
+    if not SAFE_REPO.match(source["repo"]) or not re.match(r"^[A-Za-z0-9_./-]+$", source["branch"] + source["dir"]):
+        log("bad guides_source in data.json")
+        return
+    nets = {slug(n["name"]): n["name"] for n in data.get("networks", [])}
+
+    cache = os.path.join(CACHE, "source")
+    if os.path.isdir(os.path.join(cache, ".git")):
+        git("fetch", "-q", "--depth", "1", "origin", source["branch"], cwd=cache)
+        git("reset", "-q", "--hard", "FETCH_HEAD", cwd=cache)
+    else:
+        shutil.rmtree(cache, ignore_errors=True)
+        os.makedirs(CACHE, exist_ok=True)
+        git("clone", "-q", "--depth", "1", "--branch", source["branch"], source["repo"], cache)
+    commit = git("rev-parse", "HEAD", cwd=cache)
+    stamp = os.path.join(CACHE, ".published")
+    if not FORCE and os.path.exists(stamp) and open(stamp).read().strip() == commit:
+        return
+
+    root = os.path.join(cache, source["dir"])
     os.makedirs(os.path.join(WEB_DIR, "guides"), exist_ok=True)
-    listing = []
-    for gid, cfg in guides.items():
+    listing, ids = [], set()
+    for gid, folder, net in find_guides(root):
         try:
-            sync(gid, cfg)
-            idx_path = os.path.join(WEB_DIR, "guides", gid, "index.json")
-            if cfg.get("network") and os.path.exists(idx_path):   # keep the network in an unchanged index up to date
-                idx = json.load(open(idx_path))
-                if idx.get("network") != cfg["network"]:
-                    idx["network"] = cfg["network"]
-                    json.dump(idx, open(idx_path, "w"), indent=1)
-            if not cfg.get("title"):   # unchanged repo: take the title from its published index
-                try:
-                    cfg["title"] = json.load(open(os.path.join(WEB_DIR, "guides", gid, "index.json")))["title"]
-                except Exception:
-                    pass
-            listing.append({"id": gid, "title": cfg.get("title", gid), "network": cfg.get("network", "")})
-        except Exception as e:  # one broken guide must not stop the others
-            log(f"{gid}: ERROR {e}")
-    with open(os.path.join(WEB_DIR, "guides", "list.json"), "w") as f:
+            idx = publish(gid, folder, nets.get(net, ""), source, cache, commit)
+            listing.append({"id": gid, "title": idx["title"], "network": idx["network"]})
+            ids.add(gid)
+        except Exception as e:                       # one broken guide never blocks the others
+            log(f"{gid}: FAILED {e}")
+    # remove guides that no longer exist in the repo
+    gdir = os.path.join(WEB_DIR, "guides")
+    for name in os.listdir(gdir):
+        p = os.path.join(gdir, name)
+        if os.path.isdir(p) and name not in ids and os.path.exists(os.path.join(p, "index.json")):
+            shutil.rmtree(p, ignore_errors=True)
+    with open(os.path.join(gdir, "list.json"), "w") as f:
         json.dump(listing, f, indent=1)
-    os.chmod(os.path.join(WEB_DIR, "guides", "list.json"), 0o644)
+    os.chmod(os.path.join(gdir, "list.json"), 0o644)
+    open(stamp, "w").write(commit)
+    log(f"published {commit[:7]} ({len(listing)} guides)")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:
+        log(f"ERROR {e}")
