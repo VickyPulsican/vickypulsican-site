@@ -211,7 +211,6 @@ function html(list){
         ${stat(n)}
         ${socials(n)}
         <div class="kv"><div><small>Commission</small><b>${n.commission}</b></div><div><small>Signing</small>${arch(n)?`<b style="color:var(--muted)">Stopped</b>`:`<b style="color:var(--ok)">Healthy</b>`}</div></div>
-        ${bar()}
         <div class="net-btns">
           ${arch(n)?"":sbtn(n)}
           ${n.guide?`<a class="btn" href="guide.html?g=${n.guide}">Guide</a>`:""}${(!arch(n)&&(!n.guide||n.chain))?`<a class="btn" href="#chain" ${chainKey(n)?`data-chain="${chainKey(n)}"`:""}>Services</a>`:""}
