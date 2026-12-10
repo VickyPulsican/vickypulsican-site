@@ -87,19 +87,33 @@ async function showList(){
     ${groupGuides(list)}`;
 }
 
-/* guides grouped by network: one section per project (mainnet first), cards inside */
+/* guides page: one compact card per network, grouped Mainnet / Testnet / Archive, each group on one line */
 function groupGuides(list){
   if(!list.length) return '<p class="note">No guides yet.</p>';
   const groups=new Map();
   for(const g of list){const n=netFor(g); const k=n?n.name:"Other"; if(!groups.has(k))groups.set(k,{n,items:[]}); groups.get(k).items.push(g);}
-  const rank=k=>{const i=NETS.findIndex(n=>n.name===k); if(i<0)return 9999; return (NETS[i].status==="archived"?2000:NETS[i].type==="testnet"?1000:0)+i;};
-  const card=g=>`<a class="svc gcard" href="guide.html?g=${esc(g.id)}"><div><h3>${esc(g.title)}</h3><ul><li>${esc(gdesc(g))}</li></ul></div></a>`;
-  return [...groups.entries()].sort((a,b)=>rank(a[0])-rank(b[0])).map(([k,{n,items}])=>`
-    <section class="gsec">
-      <div class="gsec-head">${glogo(n,"glogo")}<div><h3>${esc(n?n.name.replace(/ Network$/,""):k)}</h3><small>${n?esc((n.status==="archived"?"archive":(n.type||""))+" · "+(n.role||"")):""}</small></div>
-        ${n&&n.status!=="archived"&&n.stake&&n.stake!=="none"?`<a class="btn" href="${esc(n.stake)}" target="_blank" rel="noopener">Stake</a>`:""}</div>
-      <div class="list">${items.sort((a,b)=>(gdesc(a)!=="Setup guide")-(gdesc(b)!=="Setup guide")||a.title.localeCompare(b.title)).map(card).join("")}</div>
-    </section>`).join("");
+  const order=k=>{const i=NETS.findIndex(n=>n.name===k); return i<0?9999:i;};
+  const kind=n=>!n?"other":n.status==="archived"?"archive":(n.type==="testnet"?"testnet":"mainnet");
+  const sortItems=items=>items.sort((a,b)=>(gdesc(a)!=="Setup guide")-(gdesc(b)!=="Setup guide")||a.title.localeCompare(b.title));
+  const card=(k,n,items)=>{
+    const [main,...more]=sortItems(items);
+    const stake=n&&n.status!=="archived"&&n.stake&&n.stake!=="none"?`<a class="gn-stake" href="${esc(n.stake)}" target="_blank" rel="noopener">Stake</a>`:"";
+    return `<div class="gn">
+      <div class="gn-top">${glogo(n,"glogo")}<div><h3>${esc(n?n.name.replace(/ Network$/,""):k)}</h3><small>${n?esc(n.role||""):""}</small></div></div>
+      <a class="btn primary gn-main" href="guide.html?g=${esc(main.id)}">${esc(gdesc(main))} →</a>
+      ${more.length?`<div class="gn-more">${more.map(g=>`<a href="guide.html?g=${esc(g.id)}">${esc(gdesc(g))}</a>`).join("")}</div>`:""}
+      ${stake}
+    </div>`;
+  };
+  const sections=[["mainnet","MAINNET","Mainnet"],["testnet","TESTNET","Testnet"],["archive","ARCHIVE","Archive · stopped networks"],["other","OTHER","Other"]];
+  return sections.map(([key,tag,title])=>{
+    const g=[...groups.entries()].filter(([k,{n}])=>kind(n)===key).sort((a,b)=>order(a[0])-order(b[0]));
+    if(!g.length) return "";
+    return `<section class="gsec">
+      <h3 class="grp"><span class="tag${key==="mainnet"?" main":""}">${tag}</span> ${title} <span class="count">${g.length}</span></h3>
+      <div class="gn-row">${g.map(([k,{n,items}])=>card(k,n,items)).join("")}</div>
+    </section>`;
+  }).join("");
 }
 function gdesc(g){const t=String(g.title||"").toLowerCase();
   return /bot|monitor/.test(t)?"Monitoring":/watchtower|uptime/.test(t)?"Uptime tool":/infra|endpoint|rpc/.test(t)?"Public endpoints":/validator|node|setup/.test(t)?"Setup guide":"Guide";}
