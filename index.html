@@ -198,7 +198,7 @@ const ICONS={
 };
 const socials=n=>{const l=n.links||{};const k=["web","x","telegram","discord"].filter(x=>l[x]);
   return k.length?`<div class="socials">${k.map(x=>`<a href="${l[x]}" target="_blank" rel="noopener" title="${x}">${ICONS[x]}</a>`).join("")}</div>`:"";};
-const sbtn=n=>n.stake==="none"?`<span class="btn" style="opacity:.55;cursor:default">No delegation</span>`:`<a class="btn primary" href="${n.stake||"#"}" ${n.stake?`target="_blank" rel="noopener"`:""}>Stake</a>`;
+const sbtn=n=>(n.stake==="none"||!n.stake)?`<span class="btn" style="opacity:.55;cursor:default">No delegation</span>`:`<a class="btn primary" href="${n.stake||"#"}" ${n.stake?`target="_blank" rel="noopener"`:""}>Stake</a>`;
 const arch=n=>n.status==="archived";
 const chainKey=n=>Object.keys(CHAINS).find(k=>CHAINS[k].name===n.name)||"";
 const stat=(n,tag="div")=>arch(n)?`<${tag} class="status off"><span class="dot"></span> Archived${n.ended?" · "+n.ended:""}</${tag}>`:`<${tag} class="status"><span class="dot"></span> Active</${tag}>`;
