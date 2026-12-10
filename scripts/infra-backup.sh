@@ -66,6 +66,25 @@ for f in /etc/apache2/sites-enabled/* /etc/nginx/sites-enabled/*; do [ -e "$f" ]
   cpm /etc/apache2/mods-enabled/evasive.conf "$B/web/apache2/conf/evasive.conf"; }
 certbot certificates 2>/dev/null | grep -E 'Certificate Name|Identifiers|Domains|Expiry' | sed 's/^ *//' > "$B/web/certificates.txt"
 
+# 3b. files Apache vhosts Include (e.g. gl1-cors.conf)
+for f in /etc/apache2/sites-enabled/*; do grep -hoE '^\s*Include(Optional)?\s+\S+' "$(readlink -f "$f")" 2>/dev/null | awk '{print $2}'; done | sort -u | while read -r inc; do
+  for g in $inc; do [ -f "$g" ] && cpm "$g" "$B/web/apache2/conf/$(basename "$g")"; done
+done
+
+# 3c. app configs outside node homes: GenLayer, Humanode start command, TenderDuty and other docker-mounted configs
+for f in /opt/genlayer/*/configs/node/*.yaml /opt/genlayer/*/configs/node/*.yml; do [ -f "$f" ] && cpm "$f" "$B/nodes/opt${f#/opt}"; done
+for f in /root/.humanode_cmd /root/.humanode_cwd; do [ -f "$f" ] && cpm "$f" "$B/nodes/humanode/$(basename "$f" | sed 's/^\.//')"; done
+mkdir -p "$B/nodes/humanode"; pgrep -af 'humanode-peer' 2>/dev/null | grep -v pgrep | head -1 | cut -d' ' -f2- | mask > "$B/nodes/humanode/running-cmdline.txt" 2>/dev/null
+[ -s "$B/nodes/humanode/running-cmdline.txt" ] || rm -f "$B/nodes/humanode/running-cmdline.txt"
+if command -v docker >/dev/null && docker ps -aq >/dev/null 2>&1; then
+  for c in $(docker ps -aq); do
+    docker inspect -f '{{range .Mounts}}{{.Source}}{{"\n"}}{{end}}' "$c" 2>/dev/null | while read -r m; do
+      case "$m" in /root/*|/opt/*) [ -f "$m" ] && case "$m" in *.yml|*.yaml|*.toml|*.json|*.river|*.conf) cpm "$m" "$B/docker/mounts$m";; esac;; esac
+    done
+  done
+fi
+find "$B/nodes" -type d -empty -delete 2>/dev/null; mkdir -p "$B/nodes"
+
 # 4. cron + logrotate
 crontab -l 2>/dev/null | mask > "$B/cron/root.crontab"
 for f in /etc/cron.d/*; do [ -f "$f" ] && ! dpkg -S "$f" >/dev/null 2>&1 && cpm "$f" "$B/cron/cron.d/$(basename "$f")"; done
