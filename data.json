@@ -78,7 +78,8 @@
       "status": "active",
       "commission": "5%",
       "role": "Validator",
-      "stake": "https://mucoin.org/staking?validator=mucvaloper1gjyc6xz6n5z26zdw0l60ynlt57uek7ak3d5pfm"
+      "stake": "https://mucoin.org/staking?validator=mucvaloper1gjyc6xz6n5z26zdw0l60ynlt57uek7ak3d5pfm",
+      "guide": "mucoin-validator"
     },
     {
       "name": "Worrell",
@@ -92,7 +93,8 @@
       "status": "active",
       "commission": "10%",
       "role": "Genesis validator",
-      "stake": ""
+      "stake": "",
+      "guide": "worrell-testnet-2-validator"
     },
     {
       "name": "Atlas DePIN",
@@ -105,7 +107,8 @@
       "status": "active",
       "commission": "5%",
       "role": "Validator",
-      "stake": ""
+      "stake": "",
+      "guide": "atlas-depin-validator"
     },
     {
       "name": "Gno.land",
