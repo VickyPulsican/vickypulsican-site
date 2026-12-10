@@ -80,6 +80,27 @@
       ]
     },
     {
+      "name": "MuCoin",
+      "links": {
+        "discord": "https://discord.gg/SueMUWyfqJ"
+      },
+      "logo": "logos/mucoin.png",
+      "short": "MU",
+      "type": "mainnet",
+      "status": "active",
+      "commission": "5%",
+      "role": "Validator",
+      "stake": "https://mucoin.org/staking?validator=mucvaloper1gjyc6xz6n5z26zdw0l60ynlt57uek7ak3d5pfm",
+      "guide": "mucoin-validator",
+      "color": "#e39a35",
+      "live": [
+        [
+          "cosmos",
+          "https://rpc.mucoin.org"
+        ]
+      ]
+    },
+    {
       "name": "Redbelly",
       "links": {
         "web": "https://redbelly.network",
@@ -100,27 +121,6 @@
         [
           "evm",
           "https://governors.mainnet.redbelly.network"
-        ]
-      ]
-    },
-    {
-      "name": "MuCoin",
-      "links": {
-        "discord": "https://discord.gg/SueMUWyfqJ"
-      },
-      "logo": "logos/mucoin.png",
-      "short": "MU",
-      "type": "mainnet",
-      "status": "active",
-      "commission": "5%",
-      "role": "Validator",
-      "stake": "https://mucoin.org/staking?validator=mucvaloper1gjyc6xz6n5z26zdw0l60ynlt57uek7ak3d5pfm",
-      "guide": "mucoin-validator",
-      "color": "#e39a35",
-      "live": [
-        [
-          "cosmos",
-          "https://rpc.mucoin.org"
         ]
       ]
     },
