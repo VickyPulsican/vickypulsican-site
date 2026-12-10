@@ -53,7 +53,8 @@
       "role": "Validator",
       "stake": "https://vickypulsican.com/guide.html?g=nexarail-validator&p=09-delegate.md",
       "guide": "nexarail-validator",
-      "color": "#2f6bff"
+      "color": "#2f6bff",
+      "since": "Aug 2026"
     },
     {
       "name": "Redbelly",
@@ -87,7 +88,8 @@
       "role": "Validator",
       "stake": "https://mucoin.org/staking?validator=mucvaloper1gjyc6xz6n5z26zdw0l60ynlt57uek7ak3d5pfm",
       "guide": "mucoin-validator",
-      "color": "#e39a35"
+      "color": "#e39a35",
+      "since": "Aug 2026"
     },
     {
       "name": "Worrell",
