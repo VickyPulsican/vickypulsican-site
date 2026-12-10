@@ -47,7 +47,8 @@
       "status": "active",
       "commission": "10%",
       "role": "Validator",
-      "stake": ""
+      "stake": "",
+      "guide": "nexarail-validator"
     },
     {
       "name": "Redbelly",
