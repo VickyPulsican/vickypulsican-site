@@ -64,6 +64,7 @@ for f in /etc/apache2/sites-enabled/* /etc/nginx/sites-enabled/*; do [ -e "$f" ]
     [ -f "$r" ] && ! dpkg -S "$r" >/dev/null 2>&1 && cpm "$r" "$B/web/apache2/conf/$(basename "$f")"; done
   cpm /etc/apache2/ports.conf "$B/web/apache2/conf/ports.conf"
   cpm /etc/apache2/mods-enabled/evasive.conf "$B/web/apache2/conf/evasive.conf"; }
+for f in /etc/letsencrypt/renewal-hooks/*/*; do [ -f "$f" ] && cpm "$f" "$B/web/renewal-hooks/$(basename "$(dirname "$f")")/$(basename "$f")"; done
 certbot certificates 2>/dev/null | grep -E 'Certificate Name|Identifiers|Domains|Expiry' | sed 's/^ *//' > "$B/web/certificates.txt"
 
 # 3b. files Apache vhosts Include (e.g. gl1-cors.conf)
