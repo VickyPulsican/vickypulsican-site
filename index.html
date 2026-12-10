@@ -98,9 +98,9 @@
         </div>
       </div>
     </div>
-    <h3 class="grp"><span class="tag main">MAINNET</span> Mainnet validators <span class="count" id="cnt-main">0</span></h3>
+    <h3 class="grp" id="mainnets"><span class="tag main">MAINNET</span> Mainnet validators <span class="count" id="cnt-main">0</span></h3>
     <div id="view-main"></div>
-    <h3 class="grp" style="margin-top:40px"><span class="tag">TESTNET</span> Testnet &amp; devnet <span class="count" id="cnt-test">0</span></h3>
+    <h3 class="grp" id="testnets" style="margin-top:40px"><span class="tag">TESTNET</span> Testnet &amp; devnet <span class="count" id="cnt-test">0</span></h3>
     <div id="view-test"></div>
     <div id="arch-wrap" style="display:none">
       <h3 class="grp" style="margin-top:40px"><span class="tag">ARCHIVE</span> Past networks <span class="count" id="cnt-arch">0</span></h3>
@@ -172,8 +172,8 @@
   <div class="wrap">
     <div class="foot">
       <div><a href="#" class="logo" style="display:inline-flex;align-items:center;gap:10px"><img class="pfp" src="avatar.png" alt="" width="34" height="34" onerror="this.style.display='none'"><b style="font-weight:inherit"><i class="v" style="font-style:normal">Vicky</i><span>_Pulsican</span></b></a><p style="margin-top:10px;max-width:320px">Independent multi-chain validator and public infrastructure, operated by Vicky_Pulsican.</p></div>
-      <div><h4>Networks</h4><a href="#networks">Mainnets</a><a href="#networks">Testnets</a></div>
-      <div><h4>Services</h4><a href="#chain">Endpoints</a><a href="#chain">Peers</a><a href="guide.html">Guides</a><a href="https://vicky-pulsican.gitbook.io/vicky_pulsican-docs/" target="_blank" rel="noopener">Docs (GitBook)</a></div>
+      <div><h4>Networks</h4><a href="#mainnets">Mainnets</a><a href="#testnets">Testnets</a></div>
+      <div><h4>Services</h4><a href="#chain" data-pane="ep">Endpoints</a><a href="#chain" data-pane="peer">Peers</a><a href="guide.html">Guides</a><a href="https://vicky-pulsican.gitbook.io/vicky_pulsican-docs/" target="_blank" rel="noopener">Docs (GitBook)</a></div>
       <div><h4>Follow</h4><a href="https://x.com/Vicky_Pulsican" target="_blank" rel="noopener">X / Twitter</a><a href="https://t.me/waqas_akram34" target="_blank" rel="noopener">Telegram</a><a href="#" onclick="navigator.clipboard&&navigator.clipboard.writeText('vicky_pulsican');this.textContent='Discord: copied';return false" title="Copy Discord username">Discord: vicky_pulsican</a><a href="https://github.com/VickyPulsican" target="_blank" rel="noopener">GitHub</a></div>
     </div>
     <div class="copyright"><span>© 2026 Vicky_Pulsican</span><span>Staking involves risk. Do your own research.</span></div>
@@ -326,6 +326,8 @@ fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
 
 document.addEventListener("click",e=>{
   const sv=e.target.closest("[data-chain]");
+  const fp=e.target.closest("a[data-pane]");
+  if(fp){ curPane=fp.dataset.pane; if(curPane==="peer"&&!(CHAINS[curChain].peers||[]).length) curChain=Object.keys(CHAINS).find(k=>(CHAINS[k].peers||[]).length)||curChain; chainRender(); }
   if(sv && CHAINS[sv.dataset.chain]){ curChain=sv.dataset.chain; curPane="ep"; chainRender(); }
 });
 document.addEventListener("click",e=>{

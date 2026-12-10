@@ -36,6 +36,28 @@
   .pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
   .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:36px 0 60px}
   @media(max-width:860px){.g-wrap{grid-template-columns:1fr}.g-side{position:static}.doc{padding:22px 18px}}
+  /* network colour on the guides list and inside a guide */
+  .gn{--nc:var(--accent);position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--nc) 28%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 13%,var(--card)) 0%,var(--card) 55%);transition:.15s}
+  .gn::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--nc)}
+  .gn::after{content:"";position:absolute;width:180px;height:180px;right:-70px;top:-90px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--nc) 28%,transparent),transparent 70%);pointer-events:none}
+  .gn>*{position:relative;z-index:1}
+  .gn:hover{border-color:color-mix(in srgb,var(--nc) 70%,#3a3a3a);transform:translateY(-3px);box-shadow:0 12px 30px -12px color-mix(in srgb,var(--nc) 70%,transparent)}
+  .gn .glogo{border:2px solid color-mix(in srgb,var(--nc) 75%,transparent);box-shadow:0 0 12px -4px var(--nc)}
+  .gn-more a:hover{border-color:var(--nc);color:var(--text)}
+  .g-wrap{--nc:var(--accent)}
+  .g-side{position:sticky;overflow:hidden;border-color:color-mix(in srgb,var(--nc) 30%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 14%,var(--card)) 0%,var(--card) 40%)}
+  .g-side::before,.doc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--nc)}
+  .g-side .glogo{border:2px solid color-mix(in srgb,var(--nc) 75%,transparent);box-shadow:0 0 14px -4px var(--nc)}
+  .g-side a.on{background:color-mix(in srgb,var(--nc) 16%,transparent);border-left:3px solid var(--nc)}
+  .g-side .src a{color:var(--nc)}
+  .doc{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--nc) 22%,var(--line))}
+  .doc h1{background:linear-gradient(90deg,var(--text) 40%,color-mix(in srgb,var(--nc) 80%,var(--text)));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+  .doc h2{border-top:0;padding-top:0;display:flex;align-items:center;gap:10px}
+  .doc h2::before{content:"";width:4px;height:1em;border-radius:2px;background:var(--nc);flex-shrink:0}
+  .doc a{color:color-mix(in srgb,var(--nc) 70%,#fff)}
+  .doc blockquote{border-left-color:var(--nc);background:color-mix(in srgb,var(--nc) 8%,var(--bg2))}
+  .doc th{background:color-mix(in srgb,var(--nc) 12%,var(--bg2))}
+  .doc pre{border-left:3px solid color-mix(in srgb,var(--nc) 60%,transparent)}
 </style>
 </head>
 <body>
@@ -96,7 +118,7 @@ function groupGuides(list){
   const sortItems=items=>items.sort((a,b)=>(gdesc(a)!=="Setup guide")-(gdesc(b)!=="Setup guide")||a.title.localeCompare(b.title));
   const card=(k,n,items)=>{
     const [main,...more]=sortItems(items);
-    return `<div class="gn">
+    return `<div class="gn"${n&&n.color?` style="--nc:${esc(n.color)}"`:""}>
       <div class="gn-top">${glogo(n,"glogo")}<div><h3>${esc(n?n.name.replace(/ Network$/,""):k)}</h3><small>${n?esc(n.role||""):""}</small></div></div>
       <a class="btn primary gn-main" href="guide.html?g=${esc(main.id)}">${esc(gdesc(main))} →</a>
       ${more.length?`<div class="gn-more">${more.map(g=>`<a href="guide.html?g=${esc(g.id)}">${esc(gdesc(g).replace(/ tool$/,"").replace("Public endpoints","Endpoints"))}</a>`).join("")}</div>`:""}
@@ -153,7 +175,7 @@ async function renderPage(file,push){
   const html=DOMPurify.sanitize(marked.parse(md));
   const i=IDX.pages.findIndex(p=>p.file===file), prev=IDX.pages[i-1], next=IDX.pages[i+1];
   const upd=new Date(IDX.updated).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
-  app.innerHTML=`<div class="g-wrap">
+  app.innerHTML=`<div class="g-wrap"${IDX.net&&IDX.net.color?` style="--nc:${esc(IDX.net.color)}"`:""}>
     <aside class="g-side">${glogo(IDX.net,"glogo big")}<h3>${esc(IDX.title)}</h3><small>${esc(IDX.network||(IDX.net&&IDX.net.name)||"")} · updated ${esc(upd)}</small>
       ${IDX.pages.map(p=>`<a href="guide.html?g=${gid}&p=${encodeURIComponent(p.file)}" data-f="${esc(p.file)}" class="${p.file===file?"on":""}">${esc(p.file.toLowerCase()==="readme.md"?"Overview":p.title)}</a>`).join("")}
       <div class="src">Source: <a href="${esc(IDX.repo+(IDX.path?"/tree/"+IDX.branch+"/"+IDX.path:""))}" target="_blank" rel="noopener">GitHub</a> · <a href="guide.html">All guides</a></div>
