@@ -16,7 +16,7 @@ mask() {
   sed -E \
     -e 's/[0-9]{8,10}:[A-Za-z0-9_-]{30,}/***TG_TOKEN***/g' \
     -e 's#https://(discord(app)?\.com)/api/webhooks/[^"'"'"'[:space:]]+#https://\1/api/webhooks/***#g' \
-    -e 's/((token|secret|passw(or)?d|pass|api[_-]?key|apikey|private[_-]?key|mnemonic)[A-Za-z_]*[[:space:]]*[=:][[:space:]]*)("[^"]*"|'"'"'[^'"'"']*'"'"'|[^[:space:]]+)/\1"***"/Ig' \
+    -e 's/((token|secret|passw(or)?d|pass|api[_-]?key|apikey|private[_-]?key|mnemonic)[A-Za-z_]*[[:space:]]*[=:][[:space:]]*)("[^"$[:space:]]{6,}"|'"'"'[^'"'"'$[:space:]]{6,}'"'"'|[^"'"'"'$([:space:]][^[:space:]]{5,})/\1"***"/Ig' \
     -e 's/(--(keyring-)?pass(word)?[= ])[^[:space:]]+/\1***/Ig' \
     -e '/[Ss][Hh][Aa]|checksum|COMMIT/!s/\b[0-9a-fA-F]{64}\b/***HEX64***/g'
 }
