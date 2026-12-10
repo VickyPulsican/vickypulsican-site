@@ -115,10 +115,10 @@
   <div class="wrap">
     <div class="sec-head"><div><h2>What we provide</h2><p>Free public services for node operators and developers.</p></div></div>
     <div class="services">
-      <div class="svc"><div class="ico">⇄</div><h3>Endpoints</h3><ul><li>RPC</li><li>REST API</li><li>gRPC</li><li>EVM JSON-RPC</li></ul></div>
-      <div class="svc"><div class="ico">⟳</div><h3>Sync</h3><ul><li>Live peers</li><li>Snapshots</li><li>State sync</li><li>Addrbook</li></ul></div>
-      <div class="svc"><div class="ico">◉</div><h3>Monitoring</h3><ul><li>Missed-block alerts</li><li>Endpoint health</li><li>Cross-server checks</li><li>SSL expiry</li></ul></div>
-      <div class="svc"><div class="ico">☰</div><h3>Guides</h3><ul><li>Installation</li><li>Upgrades</li><li>Config &amp; ports</li><li>Useful commands</li></ul></div>
+      <a class="svc" style="--nc:#22c3d6" href="#chain" data-pane="ep"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></div><h3>Endpoints</h3><p class="svc-sub">Fast public access to our nodes</p><ul><li>RPC</li><li>REST API</li><li>gRPC</li><li>EVM JSON-RPC</li></ul><span class="svc-go">See endpoints →</span></a>
+      <a class="svc" style="--nc:#6c8cff" href="#chain" data-pane="peer"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg></div><h3>Sync</h3><p class="svc-sub">Get a new node up to date quickly</p><ul><li>Live peers</li><li>Snapshots</li><li>State sync</li><li>Addrbook</li></ul><span class="svc-go">See peers →</span></a>
+      <a class="svc" style="--nc:#22c55e" href="https://github.com/VickyPulsican" target="_blank" rel="noopener"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></div><h3>Monitoring</h3><p class="svc-sub">Issues caught before they cost</p><ul><li>Missed-block alerts</li><li>Endpoint health</li><li>Cross-server checks</li><li>SSL expiry</li></ul><span class="svc-go">Our tools →</span></a>
+      <a class="svc" style="--nc:#f5a524" href="guide.html" ><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7.5h6M9 11h4"/></svg></div><h3>Guides</h3><p class="svc-sub">Tested and kept up to date</p><ul><li>Installation</li><li>Upgrades</li><li>Config &amp; ports</li><li>Useful commands</li></ul><span class="svc-go">Read guides →</span></a>
     </div>
   </div>
 </section>
@@ -337,6 +337,12 @@ document.addEventListener("click",e=>{
   navigator.clipboard.writeText(txt).then(()=>{e.target.textContent="Copied";e.target.classList.add("ok");
     setTimeout(()=>{e.target.textContent="Copy";e.target.classList.remove("ok")},1500);});
 });
+</script>
+<script>
+/* highlight the menu item of the section on screen */
+(()=>{const links=[...document.querySelectorAll(".menu a[href^='#']")];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}}),{rootMargin:"-45% 0px -50% 0px"});
+  links.forEach(a=>{const t=document.querySelector(a.getAttribute("href")); t&&io.observe(t);});})();
 </script>
 </body>
 </html>

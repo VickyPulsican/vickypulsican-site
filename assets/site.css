@@ -168,11 +168,6 @@
 
   /* services */
   .services{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .svc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .svc .ico{width:42px;height:42px;border-radius:10px;background:var(--card2);border:1px solid var(--line);color:var(--text);display:grid;place-items:center;font-size:20px;margin-bottom:14px}
-  .svc h3{font-size:17px;margin-bottom:6px}
-  .svc ul{list-style:none;color:var(--muted);font-size:14px}
-  .svc li:before{content:"— ";color:var(--muted)}
   .gcard{display:flex;gap:16px;align-items:center}
   .glogo{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-weight:700;color:var(--text)}
   .glogo img{width:100%;height:100%;object-fit:cover}
@@ -277,3 +272,28 @@
   /* buttons inside coloured cards: tinted with the network colour instead of solid red */
   .net .btn.primary,.detail .btn.primary,.gn .btn.primary{background:color-mix(in srgb,var(--nc) 16%,transparent);border-color:color-mix(in srgb,var(--nc) 55%,transparent);color:var(--text);transition:.15s}
   .net .btn.primary:hover,.detail .btn.primary:hover,.gn .btn.primary:hover{background:color-mix(in srgb,var(--nc) 32%,transparent);border-color:var(--nc);box-shadow:0 0 16px -6px var(--nc)}
+  /* services cards: own colour, icon tile, checks, hover */
+  .svc{--nc:var(--accent);display:flex;flex-direction:column;position:relative;overflow:hidden;border-radius:14px;padding:22px;color:inherit;
+    border:1px solid color-mix(in srgb,var(--nc) 28%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 12%,var(--card)) 0%,var(--card) 55%);transition:.18s}
+  .svc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--nc)}
+  .svc::after{content:"";position:absolute;width:200px;height:200px;right:-80px;top:-100px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--nc) 30%,transparent),transparent 70%);pointer-events:none;transition:.25s}
+  .svc>*{position:relative;z-index:1}
+  .svc:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--nc) 70%,#3a3a3a);box-shadow:0 14px 34px -14px color-mix(in srgb,var(--nc) 75%,transparent)}
+  .svc:hover::after{transform:scale(1.25)}
+  .svc .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;
+    background:linear-gradient(135deg,var(--nc),color-mix(in srgb,var(--nc) 45%,#000));box-shadow:0 8px 20px -8px var(--nc)}
+  .svc .ico svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .svc h3{font-size:18px;margin-bottom:2px}
+  .svc-sub{color:var(--muted);font-size:13px;margin-bottom:12px}
+  .svc ul{list-style:none;font-size:14px;color:#d6d6d6;display:grid;gap:6px;margin-bottom:16px}
+  .svc li{display:flex;align-items:center;gap:8px}
+  .svc li::before{content:"";width:16px;height:16px;flex-shrink:0;border-radius:50%;background:color-mix(in srgb,var(--nc) 20%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;border:1px solid color-mix(in srgb,var(--nc) 55%,transparent)}
+  .svc-go{margin-top:auto;font-size:13.5px;font-weight:600;color:color-mix(in srgb,var(--nc) 75%,#fff);transition:.15s}
+  .svc:hover .svc-go{letter-spacing:.2px;color:#fff}
+  /* top menu: pill hover, gradient underline, current section */
+  .menu{gap:6px}
+  .menu a{position:relative;padding:7px 12px;border-radius:8px;transition:.15s}
+  .menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),#6c8cff);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+  .menu a:hover{color:#fff;background:rgba(255,255,255,.05)}
+  .menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
+  .menu a.on{color:#fff;background:color-mix(in srgb,var(--accent) 14%,transparent)}
