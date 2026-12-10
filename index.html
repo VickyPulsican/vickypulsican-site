@@ -201,14 +201,19 @@ const socials=n=>{const l=n.links||{};const k=["web","x","telegram","discord"].f
 const sbtn=n=>(n.stake==="none"||!n.stake)?`<span class="btn" style="opacity:.55;cursor:default;white-space:nowrap">No delegation</span>`:`<a class="btn primary" href="${n.stake||"#"}" ${n.stake?`target="_blank" rel="noopener"`:""}>Stake</a>`;
 const arch=n=>n.status==="archived";
 /* live block height, only for networks whose public RPC we run (read straight from that RPC) */
-const rpcOf=n=>{const c=CHAINS[chainKey(n)]; const e=c&&c.endpoints.find(x=>x[0]==="RPC"); return e?e[1]:"";};
-const livePill=n=>(!arch(n)&&rpcOf(n))?`<div class="live" data-rpc="${rpcOf(n)}"><span class="ldot"></span><span class="ltxt">Block …</span></div>`:"";
+const livePill=n=>(n.live&&n.live.length)?`<div class="live" data-src='${JSON.stringify(n.live)}'><small>Latest block</small><b><span class="ldot"></span><span class="ltxt">…</span></b></div>`:"";
+async function blockOf(t,u){
+  const o={cache:"no-store",signal:AbortSignal.timeout(6000)};
+  if(t==="evm"){const r=await fetch(u,{...o,method:"POST",headers:{"content-type":"application/json"},body:'{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}'}); return parseInt((await r.json()).result,16);}
+  const r=await fetch(u+"/status",o); return Number((await r.json()).result.sync_info.latest_block_height);
+}
 async function liveTick(){
-  for(const el of document.querySelectorAll(".live[data-rpc]")){
-    try{const r=await fetch(el.dataset.rpc+"/status",{cache:"no-store"}); const j=await r.json();
-      const h=Number(j.result.sync_info.latest_block_height); el.querySelector(".ltxt").textContent="Block "+h.toLocaleString("en-US")+" · live"; el.classList.add("ok");}
-    catch(e){ el.style.display="none"; }
-  }
+  document.querySelectorAll(".live[data-src]").forEach(async el=>{
+    for(const [t,u] of JSON.parse(el.dataset.src)){
+      try{const h=await blockOf(t,u); if(!h)continue; el.querySelector(".ltxt").textContent=h.toLocaleString("en-US"); el.classList.add("ok"); return;}catch(e){}
+    }
+    if(!el.classList.contains("ok")) el.remove();
+  });
 }
 /* accent colour per network, taken from its logo */
 function accent(img){
@@ -235,8 +240,7 @@ function html(list){
           <div><h3>${n.name}</h3><span style="color:var(--muted);font-size:12.5px">${n.role}</span></div></div>
         ${stat(n)}
         ${socials(n)}
-        <div class="kv"><div><small>Commission</small><b>${n.commission}</b></div><div><small>${arch(n)?"Ran":"Validating since"}</small><b>${n.since||"—"}</b></div></div>
-        ${livePill(n)}
+        <div class="kv"><div><small>Commission</small><b>${n.commission}</b></div>${arch(n)?`<div><small>Ended</small><b>${n.ended||"—"}</b></div>`:livePill(n)}</div>
         <div class="net-btns">
           ${arch(n)?"":sbtn(n)}
           ${n.guide?`<a class="btn" href="guide.html?g=${n.guide}">Guide</a>`:""}${(!arch(n)&&(!n.guide||n.chain))?`<a class="btn" href="#chain" ${chainKey(n)?`data-chain="${chainKey(n)}"`:""}>Services</a>`:""}

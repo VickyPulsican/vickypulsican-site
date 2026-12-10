@@ -83,14 +83,17 @@
   /* network cards */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
   .net{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:.15s}
-  .net{--nc:var(--accent);position:relative;overflow:hidden}
-  .net::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--nc) 0%,color-mix(in srgb,var(--nc) 50%,transparent) 55%,transparent 100%)}
-  .net:hover{border-color:color-mix(in srgb,var(--nc) 45%,#3a3a3a);transform:translateY(-3px);box-shadow:0 10px 30px -12px color-mix(in srgb,var(--nc) 55%,transparent)}
-  .net.arch::before{background:var(--line)}
-  .live{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font-size:12px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums}
-  .live .ldot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
-  .live.ok{color:var(--text)}
+  .net{--nc:var(--accent);position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--nc) 28%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 13%,var(--card)) 0%,var(--card) 42%)}
+  .net::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--nc)}
+  .net::after{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--nc) 30%,transparent),transparent 70%);pointer-events:none}
+  .net:hover{border-color:color-mix(in srgb,var(--nc) 70%,#3a3a3a);transform:translateY(-3px);box-shadow:0 12px 34px -12px color-mix(in srgb,var(--nc) 70%,transparent)}
+  .net .ava{border:2px solid color-mix(in srgb,var(--nc) 75%,transparent);box-shadow:0 0 14px -4px var(--nc)}
+  .net.arch{--nc:#6b6b6b}
+  .kv .live b{display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+  .live .ldot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex-shrink:0}
   .live.ok .ldot{background:var(--ok);box-shadow:0 0 8px var(--ok);animation:lpulse 2s infinite}
+  .kv>div:only-child{grid-column:1/-1}
+  .net>*{position:relative;z-index:1}
   @keyframes lpulse{50%{opacity:.35}}
   .net-top{display:flex;align-items:center;gap:12px}
   .ava{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--card2);border:1px solid var(--line);color:#cfcfcf;overflow:hidden;flex-shrink:0}

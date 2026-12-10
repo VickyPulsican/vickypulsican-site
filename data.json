@@ -17,8 +17,17 @@
       "stake": "https://ping.pub/genesisL1/staking/genesisvaloper1hvan9p4ghg6xz26ksgw9vkhghkvxfq0shh60n2",
       "guide": "genesisl1-validator",
       "chain": true,
-      "since": "Jun 2026",
-      "color": "#f2f2f2"
+      "color": "#f2f2f2",
+      "live": [
+        [
+          "cosmos",
+          "https://rpc.gl1infra.online"
+        ],
+        [
+          "cosmos",
+          "https://rpc.vicky.gl1infra.online"
+        ]
+      ]
     },
     {
       "name": "LUXA Network",
@@ -37,8 +46,17 @@
       "stake": "https://explorer.luxaecosystem.xyz/luxa/staking/luxavaloper1y7jqye7t7v5s6aa2960s4xq4lqsy6glaseky77",
       "guide": "luxa-validator",
       "chain": true,
-      "since": "Nov 2026",
-      "color": "#22c3d6"
+      "color": "#22c3d6",
+      "live": [
+        [
+          "cosmos",
+          "https://luxa-rpc.vickypulsican.com"
+        ],
+        [
+          "cosmos",
+          "https://rpc.luxaecosystem.xyz"
+        ]
+      ]
     },
     {
       "name": "NexaRail",
@@ -54,7 +72,12 @@
       "stake": "https://vickypulsican.com/guide.html?g=nexarail-validator&p=09-delegate.md",
       "guide": "nexarail-validator",
       "color": "#2f6bff",
-      "since": "Aug 2026"
+      "live": [
+        [
+          "cosmos",
+          "https://m-nexarail.rpc.utsa.tech"
+        ]
+      ]
     },
     {
       "name": "Redbelly",
@@ -72,8 +95,13 @@
       "role": "Node operator",
       "stake": "none",
       "guide": "redbelly-node",
-      "since": "Devnet",
-      "color": "#e5383b"
+      "color": "#e5383b",
+      "live": [
+        [
+          "evm",
+          "https://governors.mainnet.redbelly.network"
+        ]
+      ]
     },
     {
       "name": "MuCoin",
@@ -89,7 +117,12 @@
       "stake": "https://mucoin.org/staking?validator=mucvaloper1gjyc6xz6n5z26zdw0l60ynlt57uek7ak3d5pfm",
       "guide": "mucoin-validator",
       "color": "#e39a35",
-      "since": "Aug 2026"
+      "live": [
+        [
+          "cosmos",
+          "https://rpc.mucoin.org"
+        ]
+      ]
     },
     {
       "name": "Worrell",
@@ -105,8 +138,17 @@
       "role": "Genesis validator",
       "stake": "",
       "guide": "worrell-testnet-2-validator",
-      "since": "Genesis · Nov 2026",
-      "color": "#d0d0d0"
+      "color": "#d0d0d0",
+      "live": [
+        [
+          "cosmos",
+          "https://worrell-testnet2-rpc.bonynode.online"
+        ],
+        [
+          "cosmos",
+          "https://worrell-rpc-t2.crptcpchk.com"
+        ]
+      ]
     },
     {
       "name": "Atlas DePIN",
@@ -121,7 +163,6 @@
       "role": "Validator",
       "stake": "",
       "guide": "atlas-depin-validator",
-      "since": "Nov 2026",
       "color": "#8b9cff"
     },
     {
@@ -139,7 +180,6 @@
       "role": "Testnet validator (Test13 → Onyx)",
       "stake": "none",
       "ended": "Dec 2026",
-      "since": "Test13",
       "color": "#9a9a9a"
     },
     {
@@ -157,8 +197,13 @@
       "role": "Clarke testnet validator",
       "stake": "",
       "guide": "genlayer-clarke-validator",
-      "since": "Nov 2026",
-      "color": "#f2f2f2"
+      "color": "#f2f2f2",
+      "live": [
+        [
+          "evm",
+          "https://rpc.testnet-chain.genlayer.com"
+        ]
+      ]
     }
   ],
   "chains": {
