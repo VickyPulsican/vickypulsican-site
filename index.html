@@ -291,7 +291,7 @@ function chainRender(){
   let body="";
   if(curPane==="ep"){
     body=c.endpoints.map(e=>row(e[0],e[1])).join("");
-    if(c.backup.length) body+=`<div class="divider">Backup node · second server</div>`+c.backup.map(e=>row(e[0],e[1])).join("");
+    if(c.backup.length) body+=`<div class="divider">Backup node</div>`+c.backup.map(e=>row(e[0],e[1])).join("");
     if(c.note) body+=`<div class="notice"><span class="i">✓</span><div><b>Verified listing</b><br><span style="color:var(--muted)">${c.note}</span></div></div>`;
   } else if(curPane==="peer"){
     body=`<p class="note">Add to <code>persistent_peers</code> in config.toml:</p>`+c.peers.map(p=>row("Public peer",p)).join("");
@@ -303,7 +303,8 @@ function chainRender(){
       <div><small>Status</small><b style="color:var(--ok)">Active</b></div>
       <div><small>Missed blocks</small><b>0</b></div></div>`;
   }
-  document.getElementById("chainBox").innerHTML=`
+  const box=document.getElementById("chainBox"), nc=(NETWORKS.find(n=>n.name===c.name)||{}).color; nc?box.style.setProperty("--nc",nc):box.style.removeProperty("--nc");
+  box.innerHTML=`
     <div class="detail-head">
       <div class="net-top"><div class="ava">${ava(c)}</div>
         <div><h3>${c.name}</h3><span class="tag main">${c.type}</span> <span class="mono" style="color:var(--muted);font-size:13px;margin-left:6px">${c.id}</span></div></div>
