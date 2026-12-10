@@ -22,9 +22,8 @@ setup() {
   [ -f "$KEY" ] || ssh-keygen -q -t ed25519 -N "" -C "infra-snapshot-$name" -f "$KEY"
   ssh-keyscan -t ed25519 github.com 2>/dev/null >> /root/.ssh/known_hosts; sort -u -o /root/.ssh/known_hosts /root/.ssh/known_hosts
   curl -fsSL "$RAW/infra-snapshot.sh" -o /usr/local/bin/infra-snapshot && chmod 700 /usr/local/bin/infra-snapshot
-  # daily, at a different minute per server so they don't all run together
-  m=$(( $(printf '%s' "$name" | cksum | cut -d' ' -f1) % 50 + 5 ))
-  echo "$m 21 * * * root /usr/local/bin/infra-snapshot run >> /var/log/infra-snapshot.log 2>&1" > /etc/cron.d/infra-snapshot
+  # daily 08:00 PKT (Claude reviews at 08:15 PKT)
+  printf 'CRON_TZ=Asia/Karachi\n0 8 * * * root /usr/local/bin/infra-snapshot run >> /var/log/infra-snapshot.log 2>&1\n' > /etc/cron.d/infra-snapshot
   echo
   echo "=== Add this key on GitHub: vickypulsican-infra > Settings > Deploy keys > Add deploy key"
   echo "=== Title: snapshot-$name   |   tick 'Allow write access'"
@@ -32,7 +31,7 @@ setup() {
   cat "$KEY.pub"
   echo
   echo "Then test:  sudo /usr/local/bin/infra-snapshot run"
-  echo "Daily run:  21:$(printf %02d $m) UTC (cron /etc/cron.d/infra-snapshot)"
+  echo "Daily run:  08:00 PKT (cron /etc/cron.d/infra-snapshot)"
 }
 
 run() {
