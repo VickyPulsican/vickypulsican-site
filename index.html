@@ -103,6 +103,11 @@
     <div id="view-main"></div>
     <h3 class="grp" style="margin-top:40px"><span class="tag">TESTNET</span> Testnet &amp; devnet <span class="count" id="cnt-test">0</span></h3>
     <div id="view-test"></div>
+    <div id="arch-wrap" style="display:none">
+      <h3 class="grp" style="margin-top:40px"><span class="tag">ARCHIVE</span> Past networks <span class="count" id="cnt-arch">0</span></h3>
+      <p class="note" style="margin:-6px 0 16px">Networks we validated in the past. The node is stopped; guides stay online for reference.</p>
+      <div id="view-arch"></div>
+    </div>
   </div>
 </section>
 
@@ -194,37 +199,43 @@ const ICONS={
 const socials=n=>{const l=n.links||{};const k=["web","x","telegram","discord"].filter(x=>l[x]);
   return k.length?`<div class="socials">${k.map(x=>`<a href="${l[x]}" target="_blank" rel="noopener" title="${x}">${ICONS[x]}</a>`).join("")}</div>`:"";};
 const sbtn=n=>n.stake==="none"?`<span class="btn" style="opacity:.55;cursor:default">No delegation</span>`:`<a class="btn primary" href="${n.stake||"#"}" ${n.stake?`target="_blank" rel="noopener"`:""}>Stake</a>`;
+const arch=n=>n.status==="archived";
+const stat=(n,tag="div")=>arch(n)?`<${tag} class="status off"><span class="dot"></span> Archived${n.ended?" · "+n.ended:""}</${tag}>`:`<${tag} class="status"><span class="dot"></span> Active</${tag}>`;
 const bar=()=>'<div class="bar">'+'<i></i>'.repeat(30)+'</div>';
 function html(list){
   if(view==="cards") return '<div class="grid">'+list.map(n=>`
-      <div class="net">
+      <div class="net${arch(n)?" arch":""}">
         <div class="net-top"><div class="ava">${ava(n)}</div>
           <div><h3>${n.name}</h3><span style="color:var(--muted);font-size:12.5px">${n.role}</span></div></div>
-        <div class="status"><span class="dot"></span> Active</div>
+        ${stat(n)}
         ${socials(n)}
-        <div class="kv"><div><small>Commission</small><b>${n.commission}</b></div><div><small>Signing</small><b style="color:var(--ok)">Healthy</b></div></div>
+        <div class="kv"><div><small>Commission</small><b>${n.commission}</b></div><div><small>Signing</small>${arch(n)?`<b style="color:var(--muted)">Stopped</b>`:`<b style="color:var(--ok)">Healthy</b>`}</div></div>
         ${bar()}
         <div class="net-btns">
-          ${sbtn(n)}
-          ${n.guide?`<a class="btn" href="guide.html?g=${n.guide}">Guide</a>`:""}${(!n.guide||n.chain)?`<a class="btn" href="#chain">Services</a>`:""}
+          ${arch(n)?"":sbtn(n)}
+          ${n.guide?`<a class="btn" href="guide.html?g=${n.guide}">Guide</a>`:""}${(!arch(n)&&(!n.guide||n.chain))?`<a class="btn" href="#chain">Services</a>`:""}
         </div>
       </div>`).join("")+'</div>';
   return `<table><thead><tr><th>Network</th><th class="hide-sm">Role</th><th>Commission</th><th>Status</th><th></th></tr></thead><tbody>`+
     list.map(n=>`<tr><td><div style="display:flex;align-items:center;gap:10px"><div class="ava" style="width:28px;height:28px;font-size:11px;border-radius:7px">${ava(n)}</div><b>${n.name}</b></div></td>
     <td class="hide-sm" style="color:var(--muted)">${n.role}</td><td>${n.commission}</td>
-    <td><span class="status"><span class="dot"></span>Active</span></td>
-    <td>${sbtn(n)}</td></tr>`).join("")+`</tbody></table>`;
+    <td>${stat(n,"span")}</td>
+    <td>${arch(n)?"":sbtn(n)}</td></tr>`).join("")+`</tbody></table>`;
 }
 function marquee(){
-  const one=NETWORKS.map(n=>`<span class="mq-item"><span class="ava">${ava(n)}</span>${n.name}</span>`).join("");
+  const one=NETWORKS.filter(n=>!arch(n)).map(n=>`<span class="mq-item"><span class="ava">${ava(n)}</span>${n.name}</span>`).join("");
   document.getElementById("mqTrack").innerHTML=one+one+one+one;
 }
 function render(){
-  const m=NETWORKS.filter(n=>n.type==="mainnet"), t=NETWORKS.filter(n=>n.type!=="mainnet");
+  const live=NETWORKS.filter(n=>!arch(n)), a=NETWORKS.filter(arch);
+  const m=live.filter(n=>n.type==="mainnet"), t=live.filter(n=>n.type!=="mainnet");
   document.getElementById("view-main").innerHTML=html(m);
   document.getElementById("view-test").innerHTML=html(t);
   document.getElementById("cnt-main").textContent=m.length;
   document.getElementById("cnt-test").textContent=t.length;
+  document.getElementById("arch-wrap").style.display=a.length?"":"none";
+  document.getElementById("view-arch").innerHTML=a.length?html(a):"";
+  document.getElementById("cnt-arch").textContent=a.length;
 }
 function seg(id,key){document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{
   document.querySelectorAll(`#${id} button`).forEach(x=>x.classList.remove("on"));b.classList.add("on");
@@ -278,8 +289,8 @@ fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   NETWORKS=d.networks||[]; CHAINS=d.chains||{};
   if(!CHAINS[curChain]) curChain=Object.keys(CHAINS)[0];
   render(); marquee(); chainRender();
-  document.getElementById("s-net").textContent=NETWORKS.length;
-  document.getElementById("s-main").textContent=NETWORKS.filter(n=>n.type==="mainnet").length;
+  document.getElementById("s-net").textContent=NETWORKS.filter(n=>!arch(n)).length;
+  document.getElementById("s-main").textContent=NETWORKS.filter(n=>n.type==="mainnet"&&!arch(n)).length;
 }).catch(e=>{ document.getElementById("view-main").innerHTML='<p class="note">Could not load data.json</p>'; console.error(e); });
 
 document.addEventListener("click",e=>{

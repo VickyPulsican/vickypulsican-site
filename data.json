@@ -116,10 +116,11 @@
       "logo": "logos/gnoland.png",
       "short": "GN",
       "type": "testnet",
-      "status": "active",
+      "status": "archived",
       "commission": "—",
-      "role": "Validator",
-      "stake": ""
+      "role": "Testnet validator (Test13 → Onyx)",
+      "stake": "none",
+      "ended": "Dec 2026"
     },
     {
       "name": "GenLayer",

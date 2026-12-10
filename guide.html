@@ -92,12 +92,12 @@ function groupGuides(list){
   if(!list.length) return '<p class="note">No guides yet.</p>';
   const groups=new Map();
   for(const g of list){const n=netFor(g); const k=n?n.name:"Other"; if(!groups.has(k))groups.set(k,{n,items:[]}); groups.get(k).items.push(g);}
-  const rank=k=>{const i=NETS.findIndex(n=>n.name===k); if(i<0)return 9999; return (NETS[i].type==="testnet"?1000:0)+i;};
+  const rank=k=>{const i=NETS.findIndex(n=>n.name===k); if(i<0)return 9999; return (NETS[i].status==="archived"?2000:NETS[i].type==="testnet"?1000:0)+i;};
   const card=g=>`<a class="svc gcard" href="guide.html?g=${esc(g.id)}"><div><h3>${esc(g.title)}</h3><ul><li>${esc(gdesc(g))}</li></ul></div></a>`;
   return [...groups.entries()].sort((a,b)=>rank(a[0])-rank(b[0])).map(([k,{n,items}])=>`
     <section class="gsec">
-      <div class="gsec-head">${glogo(n,"glogo")}<div><h3>${esc(n?n.name.replace(/ Network$/,""):k)}</h3><small>${n?esc((n.type||"")+" · "+(n.role||"")):""}</small></div>
-        ${n&&n.stake&&n.stake!=="none"?`<a class="btn" href="${esc(n.stake)}" target="_blank" rel="noopener">Stake</a>`:""}</div>
+      <div class="gsec-head">${glogo(n,"glogo")}<div><h3>${esc(n?n.name.replace(/ Network$/,""):k)}</h3><small>${n?esc((n.status==="archived"?"archive":(n.type||""))+" · "+(n.role||"")):""}</small></div>
+        ${n&&n.status!=="archived"&&n.stake&&n.stake!=="none"?`<a class="btn" href="${esc(n.stake)}" target="_blank" rel="noopener">Stake</a>`:""}</div>
       <div class="list">${items.sort((a,b)=>(gdesc(a)!=="Setup guide")-(gdesc(b)!=="Setup guide")||a.title.localeCompare(b.title)).map(card).join("")}</div>
     </section>`).join("");
 }
