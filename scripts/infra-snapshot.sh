@@ -23,7 +23,9 @@ setup() {
   ssh-keyscan -t ed25519 github.com 2>/dev/null >> /root/.ssh/known_hosts; sort -u -o /root/.ssh/known_hosts /root/.ssh/known_hosts
   curl -fsSL "$RAW/infra-snapshot.sh" -o /usr/local/bin/infra-snapshot && chmod 700 /usr/local/bin/infra-snapshot
   # daily 08:00 PKT (Claude reviews at 08:15 PKT)
-  printf 'CRON_TZ=Asia/Karachi\n0 8 * * * root /usr/local/bin/infra-snapshot run >> /var/log/infra-snapshot.log 2>&1\n' > /etc/cron.d/infra-snapshot
+  # 08:00 PKT (UTC+5), converted to this server's own timezone
+  h=$(python3 -c 'import time; print((3 + round(-time.timezone/3600)) % 24)' 2>/dev/null || echo 3)
+  echo "0 $h * * * root /usr/local/bin/infra-snapshot run >> /var/log/infra-snapshot.log 2>&1" > /etc/cron.d/infra-snapshot
   echo
   echo "=== Add this key on GitHub: vickypulsican-infra > Settings > Deploy keys > Add deploy key"
   echo "=== Title: snapshot-$name   |   tick 'Allow write access'"
