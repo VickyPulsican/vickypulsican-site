@@ -63,7 +63,8 @@
       "status": "active",
       "commission": "—",
       "role": "Node operator",
-      "stake": "none"
+      "stake": "none",
+      "guide": "redbelly-node"
     },
     {
       "name": "MuCoin",
