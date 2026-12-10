@@ -200,17 +200,43 @@ const socials=n=>{const l=n.links||{};const k=["web","x","telegram","discord"].f
   return k.length?`<div class="socials">${k.map(x=>`<a href="${l[x]}" target="_blank" rel="noopener" title="${x}">${ICONS[x]}</a>`).join("")}</div>`:"";};
 const sbtn=n=>(n.stake==="none"||!n.stake)?`<span class="btn" style="opacity:.55;cursor:default;white-space:nowrap">No delegation</span>`:`<a class="btn primary" href="${n.stake||"#"}" ${n.stake?`target="_blank" rel="noopener"`:""}>Stake</a>`;
 const arch=n=>n.status==="archived";
+/* live block height, only for networks whose public RPC we run (read straight from that RPC) */
+const rpcOf=n=>{const c=CHAINS[chainKey(n)]; const e=c&&c.endpoints.find(x=>x[0]==="RPC"); return e?e[1]:"";};
+const livePill=n=>(!arch(n)&&rpcOf(n))?`<div class="live" data-rpc="${rpcOf(n)}"><span class="ldot"></span><span class="ltxt">Block …</span></div>`:"";
+async function liveTick(){
+  for(const el of document.querySelectorAll(".live[data-rpc]")){
+    try{const r=await fetch(el.dataset.rpc+"/status",{cache:"no-store"}); const j=await r.json();
+      const h=Number(j.result.sync_info.latest_block_height); el.querySelector(".ltxt").textContent="Block "+h.toLocaleString("en-US")+" · live"; el.classList.add("ok");}
+    catch(e){ el.style.display="none"; }
+  }
+}
+/* accent colour per network, taken from its logo */
+function accent(img){
+  try{const c=document.createElement("canvas"); c.width=c.height=24; const x=c.getContext("2d"); x.drawImage(img,0,0,24,24);
+    const px=x.getImageData(0,0,24,24).data; let r=0,g=0,b=0,w=0;
+    for(let i=0;i<px.length;i+=4){const R=px[i],G=px[i+1],B=px[i+2],A=px[i+3]; if(A<128)continue;
+      const mx=Math.max(R,G,B),mn=Math.min(R,G,B),sat=mx?(mx-mn)/mx:0; if(mx<40)continue; const wt=sat*sat+0.02; r+=R*wt;g+=G*wt;b+=B*wt;w+=wt;}
+    if(!w)return null; return `rgb(${Math.round(r/w)},${Math.round(g/w)},${Math.round(b/w)})`;}catch(e){return null;}
+}
+function paintAccents(){
+  document.querySelectorAll(".net[data-logo]").forEach(card=>{
+    const img=card.querySelector(".ava img"); if(!img||card.style.getPropertyValue("--nc"))return;
+    const go=()=>{const col=accent(img); if(col) card.style.setProperty("--nc",col);};
+    img.complete?go():img.addEventListener("load",go,{once:true});
+  });
+}
 const chainKey=n=>Object.keys(CHAINS).find(k=>CHAINS[k].name===n.name)||"";
 const stat=(n,tag="div")=>arch(n)?`<${tag} class="status off"><span class="dot"></span> Archived${n.ended?" · "+n.ended:""}</${tag}>`:`<${tag} class="status"><span class="dot"></span> Active</${tag}>`;
 const bar=()=>'<div class="bar">'+'<i></i>'.repeat(30)+'</div>';
 function html(list){
   if(view==="cards") return '<div class="grid">'+list.map(n=>`
-      <div class="net${arch(n)?" arch":""}">
+      <div class="net${arch(n)?" arch":""}" data-logo="${n.logo||""}"${n.color?` style="--nc:${n.color}"`:""}>
         <div class="net-top"><div class="ava">${ava(n)}</div>
           <div><h3>${n.name}</h3><span style="color:var(--muted);font-size:12.5px">${n.role}</span></div></div>
         ${stat(n)}
         ${socials(n)}
-        <div class="kv"><div><small>Commission</small><b>${n.commission}</b></div><div><small>Signing</small>${arch(n)?`<b style="color:var(--muted)">Stopped</b>`:`<b style="color:var(--ok)">Healthy</b>`}</div></div>
+        <div class="kv"><div><small>Commission</small><b>${n.commission}</b></div><div><small>${arch(n)?"Ran":"Validating since"}</small><b>${n.since||"—"}</b></div></div>
+        ${livePill(n)}
         <div class="net-btns">
           ${arch(n)?"":sbtn(n)}
           ${n.guide?`<a class="btn" href="guide.html?g=${n.guide}">Guide</a>`:""}${(!arch(n)&&(!n.guide||n.chain))?`<a class="btn" href="#chain" ${chainKey(n)?`data-chain="${chainKey(n)}"`:""}>Services</a>`:""}
@@ -236,6 +262,7 @@ function render(){
   document.getElementById("arch-wrap").style.display=a.length?"":"none";
   document.getElementById("view-arch").innerHTML=a.length?html(a):"";
   document.getElementById("cnt-arch").textContent=a.length;
+  paintAccents(); liveTick();
 }
 function seg(id,key){document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{
   document.querySelectorAll(`#${id} button`).forEach(x=>x.classList.remove("on"));b.classList.add("on");
@@ -288,7 +315,7 @@ function chainRender(){
 fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   NETWORKS=d.networks||[]; CHAINS=d.chains||{};
   if(!CHAINS[curChain]) curChain=Object.keys(CHAINS)[0];
-  render(); marquee(); chainRender();
+  render(); marquee(); chainRender(); setInterval(liveTick,10000);
   document.getElementById("s-net").textContent=NETWORKS.filter(n=>!arch(n)).length;
   document.getElementById("s-main").textContent=NETWORKS.filter(n=>n.type==="mainnet"&&!arch(n)).length;
 }).catch(e=>{ document.getElementById("view-main").innerHTML='<p class="note">Could not load data.json</p>'; console.error(e); });
