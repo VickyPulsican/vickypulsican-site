@@ -42,7 +42,7 @@ for u in $units; do
 done
 
 # 2. node configs (config.toml, app.toml, client.toml) — keys, data, wallets never copied
-homes=$( { for u in $units; do systemctl show -p ExecStart --value "$u" 2>/dev/null | grep -oE -- '--home[= ][^ ;]+' | sed -E 's/--home[= ]//'; done
+homes=$( { for u in $units; do systemctl show -p ExecStart --value "$u" 2>/dev/null | grep -oE -- '--(home|data-dir)[= ][^ ;]+' | sed -E 's/--(home|data-dir)[= ]//'; done
            for d in /root/.[a-z]* /data/*; do [ -f "$d/config/config.toml" ] && echo "$d"; done; } | xargs -r -n1 readlink -f 2>/dev/null | sort -u)
 for h in $homes; do
   [ -f "$h/config/config.toml" ] || continue
