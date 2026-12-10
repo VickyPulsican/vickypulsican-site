@@ -119,6 +119,12 @@ function fixLinks(root,current){
     const h=a.getAttribute("href");
     if(/^(https?:|mailto:|#)/.test(h)){ if(/^https?:/.test(h)){a.target="_blank";a.rel="noopener";} return; }
     const file=h.split("#")[0];
+    /* link to another guide (../other-guide/page.md, ../../net/guide/page.md) -> open it on this site */
+    if(/\.md$/i.test(file) && file.includes("/") && sub){
+      const parts=(sub+file).split("/"), out=[]; for(const x of parts){ if(x==="..")out.pop(); else if(x&&x!==".")out.push(x); }
+      const i=out.findIndex(x=>["mainnet","testnet","archive"].includes(x));
+      if(i>=0 && out.length===i+4){ a.href=`guide.html?g=${encodeURIComponent(out[i+1]+"-"+out[i+2])}&p=${encodeURIComponent(out[i+3])}`; return; }
+    }
     if(IDX.pages.some(p=>p.file===file)){ a.href=`guide.html?g=${gid}&p=${encodeURIComponent(file)}`;
       a.onclick=ev=>{ev.preventDefault();renderPage(file,true);}; }
     else { a.href=base+h; a.target="_blank"; a.rel="noopener"; }   /* scripts etc. -> GitHub */
