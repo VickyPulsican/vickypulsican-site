@@ -24,6 +24,7 @@ mask() {
 cpm() {
   local src="$1" dst="$2"
   [ -f "$src" ] || return 0
+  echo "$src" | grep -qiE 'wallet|airdrop|claim|optbot|mnemonic|seed|keystore' && { echo "skipped (wallet/personal, not infra): $src" >> "$B/SKIPPED.txt"; return 0; }
   [ "$(stat -c %s "$src")" -gt 307200 ] && { echo "skipped (too big): $src" >> "$B/SKIPPED.txt"; return 0; }
   grep -Iq . "$src" 2>/dev/null || { echo "skipped (binary): $src" >> "$B/SKIPPED.txt"; return 0; }
   grep -q 'PRIVATE KEY-----' "$src" && { echo "skipped (private key inside): $src" >> "$B/SKIPPED.txt"; return 0; }
@@ -59,8 +60,9 @@ done 2>/dev/null
 # 3. web server
 for f in /etc/apache2/sites-enabled/* /etc/nginx/sites-enabled/*; do [ -e "$f" ] && cpm "$(readlink -f "$f")" "$B/web/$(basename "$(dirname "$(dirname "$f")")")/sites/$(basename "$f")"; done
 [ -d /etc/apache2 ] && { ls /etc/apache2/mods-enabled/ | sed 's/\..*//' | sort -u > "$B/web/apache2/mods-enabled.txt"
-  for f in /etc/apache2/mods-enabled/evasive.conf /etc/apache2/conf-enabled/*.conf /etc/apache2/ports.conf; do
-    [ -f "$f" ] && ! dpkg -S "$f" >/dev/null 2>&1 && cpm "$f" "$B/web/apache2/conf/$(basename "$f")"; done
+  for f in /etc/apache2/conf-enabled/*.conf; do r=$(readlink -f "$f")
+    [ -f "$r" ] && ! dpkg -S "$r" >/dev/null 2>&1 && cpm "$r" "$B/web/apache2/conf/$(basename "$f")"; done
+  cpm /etc/apache2/ports.conf "$B/web/apache2/conf/ports.conf"
   cpm /etc/apache2/mods-enabled/evasive.conf "$B/web/apache2/conf/evasive.conf"; }
 certbot certificates 2>/dev/null | grep -E 'Certificate Name|Identifiers|Domains|Expiry' | sed 's/^ *//' > "$B/web/certificates.txt"
 
