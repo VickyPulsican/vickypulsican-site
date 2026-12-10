@@ -125,6 +125,24 @@
       ]
     },
     {
+      "name": "Humanode",
+      "links": {
+        "web": "https://humanode.io/",
+        "x": "https://x.com/humanode_io",
+        "telegram": "https://t.me/humanode",
+        "discord": "https://discord.gg/Wva2HnZYXc"
+      },
+      "logo": "logos/humanode.png",
+      "short": "HM",
+      "type": "mainnet",
+      "status": "active",
+      "commission": "—",
+      "role": "Human node validator",
+      "stake": "none",
+      "guide": "humanode-validator",
+      "color": "#ff7a59"
+    },
+    {
       "name": "Worrell",
       "links": {
         "web": "https://worrellchain.com",
