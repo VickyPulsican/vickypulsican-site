@@ -79,7 +79,7 @@ for f in /etc/logrotate.d/*; do [ -f "$f" ] && ! dpkg -S "$f" >/dev/null 2>&1 &&
 done
 
 # 6. env files -> .env.example (variable NAMES only, values never copied)
-find /root /opt -maxdepth 3 \( -path /root/go -o -name data -o -name node_modules \) -prune -o -type f \( -name '.env' -o -name '*.env' -o -name '.env.*' \) -print 2>/dev/null | while read -r f; do
+{ ls /etc/*.env 2>/dev/null; find /root /opt -maxdepth 3 \( -path /root/go -o -name data -o -name node_modules \) -prune -o -type f \( -name '.env' -o -name '*.env' -o -name '.env.*' \) -print 2>/dev/null; } | while read -r f; do
   d="$B/env$f.example"; mkdir -p "$(dirname "$d")"
   grep -E '^[[:space:]]*(export[[:space:]]+)?[A-Za-z_][A-Za-z0-9_]*=' "$f" | sed -E 's/=.*/=/' > "$d"
 done
