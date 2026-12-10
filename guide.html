@@ -97,12 +97,10 @@ function groupGuides(list){
   const sortItems=items=>items.sort((a,b)=>(gdesc(a)!=="Setup guide")-(gdesc(b)!=="Setup guide")||a.title.localeCompare(b.title));
   const card=(k,n,items)=>{
     const [main,...more]=sortItems(items);
-    const stake=n&&n.status!=="archived"&&n.stake&&n.stake!=="none"?`<a class="gn-stake" href="${esc(n.stake)}" target="_blank" rel="noopener">Stake</a>`:"";
     return `<div class="gn">
       <div class="gn-top">${glogo(n,"glogo")}<div><h3>${esc(n?n.name.replace(/ Network$/,""):k)}</h3><small>${n?esc(n.role||""):""}</small></div></div>
       <a class="btn primary gn-main" href="guide.html?g=${esc(main.id)}">${esc(gdesc(main))} →</a>
-      ${more.length?`<div class="gn-more">${more.map(g=>`<a href="guide.html?g=${esc(g.id)}">${esc(gdesc(g))}</a>`).join("")}</div>`:""}
-      ${stake}
+      ${more.length?`<div class="gn-more">${more.map(g=>`<a href="guide.html?g=${esc(g.id)}">${esc(gdesc(g).replace(/ tool$/,"").replace("Public endpoints","Endpoints"))}</a>`).join("")}</div>`:""}
     </div>`;
   };
   const sections=[["mainnet","MAINNET","Mainnet"],["testnet","TESTNET","Testnet"],["archive","ARCHIVE","Archive · stopped networks"],["other","OTHER","Other"]];
