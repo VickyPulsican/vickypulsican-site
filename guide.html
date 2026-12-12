@@ -7,7 +7,22 @@
 <meta name="description" content="Step-by-step node and validator guides by Vicky_Pulsican.">
 <link rel="icon" type="image/png" href="avatar.png">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261209">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="canonical" href="https://vickypulsican.com/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vicky_Pulsican">
+<meta property="og:url" content="https://vickypulsican.com/guide.html">
+<meta property="og:title" content="Node Guides | Vicky_Pulsican">
+<meta property="og:description" content="Step-by-step validator and node guides, tested on our own nodes, with Telegram monitoring bots.">
+<meta property="og:image" content="https://vickypulsican.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vicky_Pulsican, independent multi-chain validator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Node Guides | Vicky_Pulsican">
+<meta name="twitter:description" content="Step-by-step validator and node guides, tested on our own nodes, with Telegram monitoring bots.">
+<meta name="twitter:image" content="https://vickypulsican.com/og-image.jpg">
+<link rel="stylesheet" href="assets/site.css?v=20261212">
 <style>
   .g-wrap{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:36px 0 60px}
   .g-side{position:sticky;top:84px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -96,7 +111,7 @@ function netFor(g){
       || null;
 }
 const glogo=(n,cls)=>{const ini=esc((n&&n.short)||"?");
-  return n&&n.logo?`<span class="${cls}"><img src="${esc(n.logo)}" alt="" width="52" height="52" onerror="this.parentNode.textContent='${ini}'"></span>`:`<span class="${cls}">${ini}</span>`;};
+  return n&&n.logo?`<span class="${cls}"><img src="${esc(n.logo)}" alt="${esc(n.name)} logo" width="52" height="52" onerror="this.parentNode.textContent='${ini}'"></span>`:`<span class="${cls}">${ini}</span>`;};
 
 /* no guide chosen: list all guides */
 async function showList(){

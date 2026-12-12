@@ -7,7 +7,22 @@
 <link rel="icon" type="image/png" href="avatar.png">
 <meta name="description" content="Vicky_Pulsican: independent multi-chain validator and public infrastructure.">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261209">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="canonical" href="https://vickypulsican.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vicky_Pulsican">
+<meta property="og:url" content="https://vickypulsican.com/">
+<meta property="og:title" content="Vicky_Pulsican | Independent Validator">
+<meta property="og:description" content="Independent multi-chain validator: staking, public RPC endpoints, peers and tested node guides.">
+<meta property="og:image" content="https://vickypulsican.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vicky_Pulsican, independent multi-chain validator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vicky_Pulsican | Independent Validator">
+<meta name="twitter:description" content="Independent multi-chain validator: staking, public RPC endpoints, peers and tested node guides.">
+<meta name="twitter:image" content="https://vickypulsican.com/og-image.jpg">
+<link rel="stylesheet" href="assets/site.css?v=20261212">
 </head>
 <body>
 <div id="intro" role="presentation">
@@ -187,7 +202,7 @@
 let NETWORKS = [];  /* loaded from data.json */
 
 let view="cards";
-const ava=n=>n.logo?`<img src="${n.logo}" alt="" onerror="this.parentNode.textContent='${n.short}'">`:n.short;
+const ava=n=>n.logo?`<img src="${n.logo}" alt="${n.name} logo" onerror="this.parentNode.textContent='${n.short}'">`:n.short;
 const ICONS={
  web:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-4A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 4A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-4 15.7 15.7 0 0 0-1.4 4ZM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.3 6a15.7 15.7 0 0 0 1.4-4h3a8 8 0 0 1-4.4 4Zm1.7-6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z"/></svg>',
  x:'<svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>',
