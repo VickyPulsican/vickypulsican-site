@@ -66,18 +66,13 @@
       "logo": "logos/nexarail.png",
       "short": "NX",
       "type": "mainnet",
-      "status": "active",
-      "commission": "10%",
-      "role": "Validator",
-      "stake": "https://vickypulsican.com/guide.html?g=nexarail-validator&p=09-delegate.md",
+      "status": "archived",
+      "commission": "—",
+      "role": "Validator (network closed)",
+      "stake": "none",
       "guide": "nexarail-validator",
       "color": "#2f6bff",
-      "live": [
-        [
-          "cosmos",
-          "https://m-nexarail.rpc.utsa.tech"
-        ]
-      ]
+      "ended": "Dec 2026"
     },
     {
       "name": "MuCoin",
