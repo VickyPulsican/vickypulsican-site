@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="crimson">
+<html lang="en" data-theme="crimson" class="x2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,6 +65,7 @@
       <a href="#chain">Endpoints</a>
       <a href="#security">Security</a>
       <a href="guide.html">Guides</a>
+      <a href="https://explorer.vickypulsican.com" class="nav-x">Explorer <span class="newdot">new</span></a>
     </div>
     <div class="navbtns">
       <a class="btn" href="https://github.com/VickyPulsican" target="_blank" rel="noopener">GitHub</a>
@@ -73,25 +74,29 @@
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero x-hero">
   <div class="wrap">
-    <span class="pill"><span class="dot"></span> All validators online · 24/7 monitored</span>
-    <h1>Independent validator &amp; <span>public infrastructure</span> for proof-of-stake networks</h1>
-    <p>Operated by Vicky_Pulsican. Dedicated servers, public RPC/REST endpoints, peers and node guides across mainnets and testnets.</p>
-    <div class="cta">
-      <a class="btn primary" href="#networks">Stake with us →</a>
-      <a class="btn outline" href="#chain">Public endpoints</a>
+    <div class="xh-card">
+      <div class="xh-l">
+        <span class="pill"><span class="dot"></span> All validators online · 24/7 monitored</span>
+        <h1>Independent validator &amp; <span>public infrastructure</span> for proof-of-stake networks</h1>
+        <p>Operated by Vicky_Pulsican. Dedicated servers, public RPC/REST endpoints, peers and node guides across mainnets and testnets.</p>
+        <div class="cta">
+          <a class="btn primary" href="#networks">Stake with us →</a>
+          <a class="btn" href="https://explorer.vickypulsican.com">Open explorer</a>
+          <a class="btn ghost" href="#chain">Public endpoints</a>
+        </div>
+      </div>
+      <div class="xh-r">
+        <div class="xh-id"><span class="xpfp"><img src="avatar.png" alt="Vicky_Pulsican" width="84" height="84"></span><div><small>Operated by</small><b>Vicky_Pulsican</b><span class="xh-sub"><span class="dot"></span> Validator &amp; node operator</span></div></div>
+        <div class="xh-nets" id="xhNets"></div>
+      </div>
     </div>
-    <div><div class="operator">
-      <img class="pfp" src="avatar.png" alt="Vicky_Pulsican" width="44" height="44" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 44%22%3E%3Crect width=%2244%22 height=%2244%22 fill=%22%231b1b1b%22/%3E%3Ctext x=%2222%22 y=%2228%22 font-size=%2216%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22%23e5383b%22 text-anchor=%22middle%22%3EVP%3C/text%3E%3C/svg%3E'">
-      <div><small>Operated by</small><b>Vicky_Pulsican</b></div>
-    </div></div>
-
     <div class="stats">
-      <div class="stat"><b id="s-net">0</b><small>Networks supported</small></div>
-      <div class="stat"><b id="s-main">0</b><small>Mainnet validators</small></div>
-      <div class="stat"><b><em>24/7</em></b><small>Telegram monitoring &amp; alerts</small></div>
-      <div class="stat"><b>0</b><small>Slashing events</small></div>
+      <div class="stat"><span class="sico"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><b id="s-net">0</b><small>Networks supported</small></div>
+      <div class="stat"><span class="sico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4"/></svg></span><b id="s-main">0</b><small>Mainnet validators</small></div>
+      <div class="stat"><span class="sico"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></span><b><em>24/7</em></b><small>Monitoring &amp; alerts</small></div>
+      <div class="stat"><span class="sico"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></span><b>0</b><small>Slashing events</small></div>
     </div>
   </div>
 </header>
@@ -249,12 +254,12 @@ const stat=(n,tag="div")=>arch(n)?`<${tag} class="status off"><span class="dot">
 const bar=()=>'<div class="bar">'+'<i></i>'.repeat(30)+'</div>';
 function html(list){
   if(view==="cards") return '<div class="grid">'+list.map(n=>`
-      <div class="net${arch(n)?" arch":""}" data-logo="${n.logo||""}"${n.color?` style="--nc:${n.color}"`:""}>
-        <div class="net-top"><div class="ava">${ava(n)}</div>
-          <div><h3>${n.name}</h3><span style="color:var(--muted);font-size:12.5px">${n.role}</span></div></div>
-        ${stat(n)}
+      <div class="net xc${arch(n)?" arch":""}" data-logo="${n.logo||""}"${n.color?` style="--nc:${n.color}"`:""}>
+        <span class="xc-glow" aria-hidden="true"></span>
+        <div class="xc-top"><div class="ava xc-ava">${ava(n)}</div><span class="xc-chip ${arch(n)?"arch":n.type==="mainnet"?"main":"test"}">${arch(n)?"Archived":n.type==="mainnet"?"Mainnet":"Testnet"}</span></div>
+        <div class="xc-t"><h3>${n.name}</h3><span>${n.role}</span></div>
         ${socials(n)}
-        <div class="kv"><div><small>Commission</small><b>${n.commission}</b></div>${arch(n)?`<div><small>Ended</small><b>${n.ended||"—"}</b></div>`:livePill(n)}</div>
+        <div class="xc-stats"><div><small>Commission</small><b>${n.commission}</b></div><div><small>${arch(n)?"Ended":"Status"}</small><b>${arch(n)?(n.ended||"—"):'<span class="xc-ok"><span class="dot"></span>Active</span>'}</b></div></div>
         <div class="net-btns">
           ${arch(n)?"":sbtn(n)}
           ${n.guide?`<a class="btn" href="guide.html?g=${n.guide}">Guide</a>`:""}${(!arch(n)&&(!n.guide||n.chain))?`<a class="btn" href="#chain" ${chainKey(n)?`data-chain="${chainKey(n)}"`:""}>Services</a>`:""}
@@ -266,7 +271,11 @@ function html(list){
     <td>${stat(n,"span")}</td>
     <td>${arch(n)?"":sbtn(n)}</td></tr>`).join("")+`</tbody></table>`;
 }
-function marquee(){
+function heroNets(){
+  const el=document.getElementById("xhNets"); if(!el) return;
+  el.innerHTML=NETWORKS.filter(n=>!arch(n)).map(n=>`<span class="xh-n"${n.color?` style="--nc:${n.color}"`:""}><span class="ava">${ava(n)}</span><b>${n.name}</b><i>${n.type==="mainnet"?"Mainnet":"Testnet"}</i><span class="dot"></span></span>`).join("");
+}
+function marquee(){ heroNets();
   const one=NETWORKS.filter(n=>!arch(n)).map(n=>`<span class="mq-item"><span class="ava">${ava(n)}</span>${n.name}</span>`).join("");
   document.getElementById("mqTrack").innerHTML=one+one+one+one;
 }
