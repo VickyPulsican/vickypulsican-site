@@ -29,7 +29,7 @@ publish_site() {
         "$REPO_DIR"/ "$WEB_DIR"/
   find "$WEB_DIR" -maxdepth 2 -type f -not -path "$WEB_DIR/guides/*" -exec chmod 644 {} +
   # cache-busting: browsers fetch the new CSS after every publish
-  sed -i -E "s#(assets/site\.css)(\?v=[^\"]*)?\"#\1?v=${new:0:7}\"#" "$WEB_DIR"/*.html 2>/dev/null || true
+  sed -i -E "s#(assets/site\.css|assets/js/[a-z0-9-]+\.js)(\?v=[^\"]*)?\"#\1?v=${new:0:7}\"#g" "$WEB_DIR"/*.html 2>/dev/null || true
   echo "$(date -u +%FT%TZ) published $old -> $new" >> "$LOG"
 }
 
