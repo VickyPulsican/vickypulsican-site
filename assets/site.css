@@ -401,3 +401,15 @@ nav{background:color-mix(in srgb,#08080a 70%,transparent);backdrop-filter:blur(1
 .xc-stats b{font-family:var(--display);font-size:16px;font-weight:600}
 .xc-ok{display:inline-flex;align-items:center;gap:6px;color:#22c55e;font-size:14px}.xc-ok .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
 .grid{gap:16px}
+
+/* mobile menu */
+.menu-tog{display:none;width:40px;height:40px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);align-items:center;justify-content:center;cursor:pointer;order:2}
+@media(max-width:900px){
+  .menu-tog{display:inline-flex}
+  nav.open .menu{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px 16px 14px;background:var(--bg,#0a0a0a);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  nav.open .menu a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:16px}
+  nav.open .menu a:last-child{border-bottom:0}
+  nav .wrap{position:relative}
+}
+@media(max-width:520px){.navbtns .btn.primary{display:none}.logo{font-size:20px}}
+.navbtns .btn{white-space:nowrap}

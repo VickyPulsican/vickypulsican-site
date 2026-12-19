@@ -59,7 +59,7 @@
 <nav>
   <div class="wrap">
     <a href="#" class="logo" style="display:flex;align-items:center;gap:10px"><img class="pfp" src="avatar.png" alt="" width="34" height="34" onerror="this.style.display='none'"><b style="font-weight:inherit"><i class="v" style="font-style:normal">Vicky</i><span>_Pulsican</span></b></a>
-    <div class="menu">
+    <div class="menu" onclick="if(event.target.closest('a'))this.closest('nav').classList.remove('open')">
       <a href="#networks">Networks</a>
       <a href="#services">Services</a>
       <a href="#chain">Endpoints</a>
@@ -67,7 +67,7 @@
       <a href="guide.html">Guides</a>
       <a href="https://explorer.vickypulsican.com" class="nav-x">Explorer <span class="newdot">new</span></a>
     </div>
-    <div class="navbtns">
+    <div class="navbtns"><button type="button" class="menu-tog" aria-label="Open menu" aria-expanded="false" onclick="var n=this.closest('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <a class="btn" href="https://github.com/VickyPulsican" target="_blank" rel="noopener">GitHub</a>
       <a class="btn primary" href="#networks">Stake with us</a>
     </div>
