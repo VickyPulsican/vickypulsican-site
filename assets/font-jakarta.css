@@ -1,0 +1,6 @@
+/* Heading font: Plus Jakarta Sans (same as the explorer).
+   To go back to Space Grotesk, delete the <link ... font-jakarta.css> line in index.html and guide.html. */
+@font-face{font-family:"Jakarta";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/jakarta.woff2) format("woff2")}
+:root{--display:"Jakarta","Inter",system-ui,sans-serif}
+h1,h2,h3{letter-spacing:-.6px}
+.hero h1,.x-hero h1{letter-spacing:-1.2px}
