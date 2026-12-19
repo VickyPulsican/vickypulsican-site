@@ -105,6 +105,10 @@ sec "Cron jobs"
 
 sec "Scripts and env files in /root (names only, contents never read)"
 { ls -1 /root/*.sh /root/*/*.sh 2>/dev/null; ls -1a /root/.env* /root/*.env /root/*/.env /root/*/*.env 2>/dev/null | sed 's/$/   (env, not shown)/'; } | code
+
+sec "SSH keys in /root/.ssh (public fingerprints only; GitHub deploy keys)"
+{ for f in /root/.ssh/*.pub; do [ -f "$f" ] && printf '%s  %s\n' "$(basename "$f")" "$(ssh-keygen -lf "$f" 2>/dev/null)"; done
+  echo "# GitHub hosts this VPS can push/pull with SSH (from ~/.ssh/config)"; grep -iE '^\s*(Host|IdentityFile) ' /root/.ssh/config 2>/dev/null; } | code
 }
 
 report 2>/dev/null | tee "$OUT"
