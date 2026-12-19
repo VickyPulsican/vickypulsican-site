@@ -275,7 +275,7 @@
         "814ad290aae4f10b4764b5d52f1e92d17de4e099@162.250.190.64:36656",
         "f61bd5785f60eee7b5fe165330352789165dd632@162.250.191.184:36656"
       ],
-      "note": "Listed in the Cosmos chain-registry and on Chainlist.",
+      "note": "Listed in the Cosmos chain-registry and on Chainlist. Current node version: v1.6.2.1 (chain upgrade at block 14,122,000).",
       "validator": {
         "addr": "genesisvaloper1hvan9p4ghg6xz26ksgw9vkhghkvxfq0shh60n2",
         "commission": "5%"
