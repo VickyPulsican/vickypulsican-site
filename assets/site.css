@@ -448,3 +448,7 @@ nav{background:color-mix(in srgb,#08080a 70%,transparent);backdrop-filter:blur(1
 .contact-form .cf-foot{justify-content:space-between}
 .contact-form .cf-note{margin:0}
 .contact-form .cf-msg{margin:0}
+
+/* 3D avatar in the hero "Operated by" card */
+.p3d{width:112px;height:118px;flex:none;display:grid;place-items:end center;border-radius:18px;background:radial-gradient(circle at 50% 40%,rgba(11,104,111,.55),rgba(229,56,59,.18) 60%,transparent 75%);overflow:hidden}
+.p3d img{height:112px;width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
