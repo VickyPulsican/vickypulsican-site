@@ -142,16 +142,15 @@
 
 <!-- SECURITY -->
 <section id="security" style="padding-top:20px">
-  <div class="wrap sec-grid">
-    <div>
-      <div class="sec-head"><div><h2>How we secure your stake</h2><p>Non-custodial: we never hold your tokens.</p></div></div>
+  <div class="wrap">
+    <div class="sec-head"><div><h2>How we secure your stake</h2><p>Non-custodial: we never hold your tokens.</p></div></div>
+    <div class="sec-grid sec-eq">
       <div class="checks">
         <div class="check"><div class="ico">✓</div><div><b>Private validator nodes</b><span>Validator RPC and gRPC are never public. Only P2P is open.</span></div></div>
         <div class="check"><div class="ico">✓</div><div><b>Separate public nodes</b><span>Public RPC runs on a different server from the validator.</span></div></div>
         <div class="check"><div class="ico">✓</div><div><b>Cross-server monitoring</b><span>Each server watches the others, so an outage is never silent.</span></div></div>
         <div class="check"><div class="ico">✓</div><div><b>Offline key backups</b><span>Keys are backed up offline and never run on two nodes at once.</span></div></div>
       </div>
-    </div>
     <div class="arch">
       <div style="color:var(--muted);margin-bottom:6px">Our setup</div>
       <div class="node"><span>👥 Delegators &amp; dApps</span><span class="hide-sm" style="color:var(--muted)">HTTPS</span></div>
@@ -169,17 +168,22 @@
   <div class="wrap">
     <div class="contact-card">
       <div class="contact-intro">
-        <span class="eyebrow">Work with Vicky_Pulsican</span>
-        <h2>Contact</h2>
-        <p>Launching a network, looking for a validator or public RPC, or have a question about staking? Send a message and I'll get back to you.</p>
-        <p class="c-mail">Or email <a href="mailto:contact@vickypulsican.com">contact@vickypulsican.com</a></p>
+        <span class="eyebrow">Discuss a project</span>
+        <h2>Let's work together</h2>
+        <p>Bringing a new network to mainnet or testnet, or need reliable infrastructure around it? Tell me what you're building.</p>
+        <ul class="c-points">
+          <li>Genesis and active-set validators</li>
+          <li>Public RPC, REST, gRPC and EVM endpoints</li>
+          <li>Explorer pages, node guides and monitoring</li>
+        </ul>
+        <p class="c-mail">Prefer email? <a href="mailto:contact@vickypulsican.com">contact@vickypulsican.com</a></p>
       </div>
       <form id="contact-form" class="contact-form" novalidate data-endpoint="https://vp-contact.waqasakram934.workers.dev">
-        <label><span>Your email</span><input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
-        <label><span>Your message</span><textarea name="message" required minlength="10" maxlength="3000" rows="5" placeholder="Tell me about your project…"></textarea></label>
+        <label><span>Your email</span><input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="name@project.xyz"></label>
+        <label><span>About your project</span><textarea name="message" required minlength="10" maxlength="3000" rows="6" placeholder="Network, timeline and what you need (validator, endpoints, explorer…)"></textarea></label>
         <label class="cf-hp" aria-hidden="true"><span>Website</span><input name="website" tabindex="-1" autocomplete="off"></label>
-        <p class="cf-note">I use your email and message only to reply to you. See the <a href="privacy.html">Privacy Policy</a>.</p>
-        <div class="cf-foot"><p class="cf-msg" role="status" aria-live="polite"></p><button class="btn primary" type="submit">Send message →</button></div>
+        <div class="cf-foot"><p class="cf-note">Your details are only used to reply. <a href="privacy.html">Privacy</a></p><button class="btn primary" type="submit">Start the conversation →</button></div>
+        <p class="cf-msg" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>

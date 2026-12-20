@@ -101,7 +101,7 @@ seg("viewTabs","v");
 /* ===== Chain services: edit endpoints here ===== */
 let CHAINS = {};  /* loaded from data.json */
 
-const row=(k,v)=>`<div class="row"><div><small>${k}</small><code>${v}</code></div><button class="copy">Copy</button></div>`;
+const row=(k,v)=>`<div class="row ep"><span class="ep-k">${k}</span><div class="ep-v"><code>${v}</code><button class="copy">Copy</button></div></div>`;
 let curChain="genesisl1", curPane="ep";
 function chainRender(){
   const c=CHAINS[curChain];
