@@ -61,10 +61,18 @@ export default {
       message,
       '',
     ].join('\r\n');
+    const text = `From: ${email}\nCountry: ${req.cf?.country || '?'}\n\n${message}\n`;
     try {
-      await env.SEND_EMAIL.send(new EmailMessage(FROM, TO, raw));
+      try {
+        // Email Service binding (object form)
+        await env.SEND_EMAIL.send({ from: FROM, to: TO, replyTo: email, subject: `Website message from ${email}`, text });
+      } catch (e1) {
+        // older send_email binding (raw MIME)
+        await env.SEND_EMAIL.send(new EmailMessage(FROM, TO, raw));
+      }
       return json({ ok: true }, 200, origin);
     } catch (e) {
+      console.log('send failed', String(e));
       return json({ ok: false, error: 'Could not send right now. Please email contact@vickypulsican.com instead.' }, 502, origin);
     }
   },
