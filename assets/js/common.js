@@ -16,3 +16,19 @@
     if (cp) { e.preventDefault(); if (navigator.clipboard) navigator.clipboard.writeText(cp.dataset.copy); if (cp.dataset.copied) cp.textContent = cp.dataset.copied; }
   });
 })();
+// header: compact glass bar after scrolling + highlight the section in view
+(function () {
+  function init() {
+    var nav = document.querySelector('nav'); if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 24); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    var links = [].slice.call(nav.querySelectorAll('.menu a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var byId = {}; links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && byId[e.target.id]) { links.forEach(function (a) { a.classList.remove('on'); }); byId[e.target.id].classList.add('on'); } });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
