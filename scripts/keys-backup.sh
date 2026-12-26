@@ -18,6 +18,9 @@ LIST=$(mktemp)
   # Cosmos/CometBFT validators and nodes: consensus key, node key, sign state, keyrings
   find /root /data /opt -maxdepth 4 -type f \( -path '*/config/priv_validator_key.json' -o -path '*/config/node_key.json' -o -path '*/data/priv_validator_state.json' \) 2>/dev/null
   find /root /data /opt -maxdepth 3 -type d -name 'keyring-*' 2>/dev/null
+  # Qubit (post-quantum chain, not Cosmos): validator key + validator set, and any --key-file named in its service
+  ls -d /etc/qubit 2>/dev/null
+  systemctl show -p ExecStart --value qubit-node 2>/dev/null | grep -oE -- '--key-file[= ][^ ;]+' | awk -F'[= ]' '{print $2}'
   # Redbelly governor keys
   ls -d /etc/redbelly/.privatekey /etc/redbelly/.identitykey 2>/dev/null
   # Gno secrets + old Gno key backups (small files only)
