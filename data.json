@@ -181,11 +181,11 @@
     {
       "name": "Qubit",
       "links": {
-        "web": "https://github.com/Qubit-Labs-Inc/qubit-chain",
-        "x": "https://x.com/qubit_protocol",
-        "discord": "https://discord.gg/AtBUpzhDuM"
+        "web": "https://github.com/qubit-labs-inc/qubit-chain",
+        "x": "https://x.com/Qubit_protocol",
+        "discord": "https://discord.gg/QTYzNhs2M9"
       },
-      "logo": "",
+      "logo": "logos/qubit.png",
       "short": "QB",
       "type": "testnet",
       "status": "active",
