@@ -179,6 +179,23 @@
       "color": "#8b9cff"
     },
     {
+      "name": "Qubit",
+      "links": {
+        "web": "https://github.com/Qubit-Labs-Inc/qubit-chain",
+        "x": "https://x.com/qubit_protocol",
+        "discord": "https://discord.gg/AtBUpzhDuM"
+      },
+      "logo": "",
+      "short": "QB",
+      "type": "testnet",
+      "status": "active",
+      "commission": "—",
+      "role": "Validator",
+      "stake": "none",
+      "guide": "qubit-validator",
+      "color": "#8b5cf6"
+    },
+    {
       "name": "Gno.land",
       "links": {
         "web": "https://gno.land",
