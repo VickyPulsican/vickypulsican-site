@@ -21,8 +21,9 @@
     const nets = (d.networks || []).filter((n) => n.logo);
     nets.forEach((n, i) => {
       const k = Math.floor((i + 0.5) / nets.length * N * 0.9 + N * 0.05);
-      const img = new Image(); img.src = n.logo;
-      logos.push({ img, p: pts[k], color: n.color || '#ff4d6d', main: n.type === 'mainnet' });
+      const img = new Image(), l = { img, spr: null, p: pts[k], color: n.color || '#ff4d6d', main: n.type === 'mainnet' };
+      img.onload = () => { l.spr = sprite(img, l.color); if (still) draw(); };
+      img.src = n.logo; logos.push(l);
     });
     for (let i = 0; i < logos.length; i++) for (let j = i + 1; j < logos.length; j++) if ((i * 7 + j * 3) % 5 === 0 || j === i + 1) arcs.push({ a: i, b: j, t: Math.random(), s: 0.0025 + Math.random() * 0.003 });
     if (still) draw();
@@ -42,6 +43,22 @@
     const k1 = Math.sin((1 - t) * w) / s, k2 = Math.sin(t * w) / s, h = 1 + lift * Math.sin(Math.PI * t);
     return [(a[0] * k1 + b[0] * k2) * h, (a[1] * k1 + b[1] * k2) * h, (a[2] * k1 + b[2] * k2) * h];
   };
+
+  // Each logo is drawn once into a crisp badge (stepped downscale, rounded corners, thin ring),
+  // so the globe only copies a ready picture of about the size it shows: sharp at every frame.
+  const BADGE = 64;
+  function sprite(img, color) {
+    const S = Math.round(BADGE * Math.max(2, dpr)), pad = Math.round(S * 0.07), r = S * 0.26;
+    let src = img, w = img.naturalWidth;
+    while (w / 2 >= S - pad * 2) { const c = document.createElement('canvas'); w = Math.round(w / 2); c.width = c.height = w;
+      const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, w, w); src = c; }
+    const c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d');
+    const rr = (o, rad) => { x.beginPath(); x.roundRect ? x.roundRect(o, o, S - o * 2, S - o * 2, rad) : x.rect(o, o, S - o * 2, S - o * 2); };
+    rr(0, r); x.fillStyle = '#0e1016'; x.fill();
+    x.save(); rr(pad, r * 0.8); x.clip(); x.imageSmoothingQuality = 'high'; x.drawImage(src, pad, pad, S - pad * 2, S - pad * 2); x.restore();
+    rr(S * 0.015, r); x.lineWidth = S * 0.03; x.strokeStyle = color; x.globalAlpha = 0.85; x.stroke();
+    return c;
+  }
 
   function size() {
     const r = cv.getBoundingClientRect();
@@ -84,13 +101,13 @@
     }
     // logos, sorted back to front
     logos.map((l) => ({ l, q: proj(rot(l.p)) })).sort((x, y) => x.q[3] - y.q[3]).forEach(({ l, q }) => {
-      const s = (small ? 22 : 30) * q[2] * (l.main ? 1.1 : 0.9), a = q[3] > 0 ? 1 : 0.18 + (q[3] + 1) * 0.3;
+      const s = Math.round((small ? 30 : 42) * q[2] * (l.main ? 1.08 : 0.94)), a = q[3] > 0 ? 1 : 0.15 + (q[3] + 1) * 0.3;
+      if (!l.spr) return;
       ctx.globalAlpha = a;
-      ctx.shadowColor = l.color; ctx.shadowBlur = q[3] > 0 ? 18 : 0;
-      ctx.fillStyle = 'rgba(14,16,22,0.92)';
-      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(q[0] - s / 2 - 4, q[1] - s / 2 - 4, s + 8, s + 8, 10 * q[2]) : ctx.rect(q[0] - s / 2 - 4, q[1] - s / 2 - 4, s + 8, s + 8); ctx.fill();
+      if (q[3] > 0) { ctx.shadowColor = l.color; ctx.shadowBlur = 16; }
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(l.spr, Math.round(q[0] - s / 2), Math.round(q[1] - s / 2), s, s);
       ctx.shadowBlur = 0;
-      if (l.img.complete && l.img.naturalWidth) ctx.drawImage(l.img, q[0] - s / 2, q[1] - s / 2, s, s);
       ctx.globalAlpha = 1;
     });
   }
