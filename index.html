@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Vicky_Pulsican | Independent Validator">
 <meta name="twitter:description" content="Independent multi-chain validator: staking, public RPC endpoints, peers and tested node guides.">
 <meta name="twitter:image" content="https://vickypulsican.com/og-image.jpg">
-<link rel="stylesheet" href="assets/site.css?v=20261224">
+<link rel="stylesheet" href="assets/site.css?v=20261230">
 <link rel="stylesheet" href="assets/font-jakarta.css">
 <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; font-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -75,7 +75,8 @@
       </div>
       <div class="xh-r">
         <div class="xh-id"><span class="p3d"><img src="pfp3d.png" alt="Vicky_Pulsican" width="153" height="240"></span><div><small>Operated by</small><b>Vicky_Pulsican</b><span class="xh-sub"><span class="dot"></span> Validator &amp; node operator</span></div></div>
-        <div class="xh-nets" id="xhNets"></div>
+        <div class="xh-globe"><canvas id="hero3d" role="img" aria-label="Globe of the networks we validate, turning slowly"></canvas><span class="xh-gl">Networks we validate · drag to spin</span></div>
+        <div class="xh-nets" id="xhNets" hidden></div>
       </div>
     </div>
     <div class="stats">
@@ -211,6 +212,7 @@
 </footer>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/hero3d.js" defer></script>
 <script src="assets/js/menu.js"></script>
 <script src="assets/js/contact.js"></script>
 </body>

@@ -376,7 +376,11 @@ nav{background:color-mix(in srgb,#08080a 70%,transparent);backdrop-filter:blur(1
 .xh-n .ava{width:28px;height:28px;border-radius:8px;font-size:11px}
 .xh-n b{font-size:13.5px;font-weight:600}.xh-n i{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 .xh-n .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
-@media (max-width:900px){.xh-card{grid-template-columns:1fr;padding:26px}}
+.xh-nets[hidden]{display:none}
+.xh-globe{position:relative;height:430px;margin:-6px -8px -8px;border-radius:16px;overflow:hidden;background:radial-gradient(60% 60% at 50% 50%,rgba(255,77,109,.08),transparent 70%)}
+#hero3d{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#hero3d:active{cursor:grabbing}
+.xh-gl{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);pointer-events:none}
+@media (max-width:900px){.xh-card{grid-template-columns:1fr;padding:26px}.xh-globe{height:320px}}
 /* stats with icons */
 .x-hero .stats{margin-top:20px}
 .x-hero .stat{text-align:left}
