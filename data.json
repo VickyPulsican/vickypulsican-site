@@ -234,6 +234,21 @@
           "https://rpc.testnet-chain.genlayer.com"
         ]
       ]
+    },
+    {
+      "name": "Qedem",
+      "links": {
+        "web": "https://qedem.org"
+      },
+      "logo": "logos/qedem.png",
+      "short": "QD",
+      "type": "testnet",
+      "status": "active",
+      "commission": "10%",
+      "role": "Validator",
+      "stake": "none",
+      "guide": "qedem-validator",
+      "color": "#d4a23a"
     }
   ],
   "chains": {
