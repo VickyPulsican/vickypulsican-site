@@ -238,7 +238,9 @@
     {
       "name": "Qedem",
       "links": {
-        "web": "https://qedem.org"
+        "web": "https://qedem.org",
+        "x": "https://x.com/qedemnetwork",
+        "telegram": "https://t.me/qedemnet"
       },
       "logo": "logos/qedem.png",
       "short": "QD",
